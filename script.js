@@ -231,8 +231,7 @@
   }
 
   /* ---------- about: how I work ---------- */
-  // Four step cards on one rail. A glowing point glides from step to step (pausing at each), lights the step up,
-  // then fades out after the last one and starts again. Hovering a card glides to it and holds there.
+  // Four step cards on one rail with a line that lights each step in turn (see the two modes below).
   // Lucide icon shapes (ISC licence).
   var HOW_ICONS = {
     users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -262,9 +261,13 @@
   });
 
   if (howSteps.length) {
+    // Two ways to move the line, picked by the layout:
+    // - "time" (cards in a row): a glowing point glides from step to step on a timer, pausing at each.
+    // - "scroll" (phones, cards stacked): the line follows the page as you scroll, so it always matches what you are reading.
     var HOW_DWELL = 2200, HOW_TRAVEL = 1100, HOW_HOVER_TRAVEL = 550;
-    var howRail = howFill.parentNode, howVertical = false, howStops = [];
-    var howPos = 0, howActive = -1, howAnim = null, howTimer = null, howHeld = false, howVisible = false;
+    var HOW_READ_LINE = 0.62; // in scroll mode, a step lights up once its dot passes this point of the screen height
+    var howRail = howFill.parentNode, howVertical = false, howStops = [], howMode = null;
+    var howPos = 0, howActive = -2, howAnim = null, howTimer = null, howHeld = false, howVisible = true;
     var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
     // Where each node sits along the rail, in px from the rail's start.
     var howMeasure = function () {
@@ -275,25 +278,33 @@
         return howVertical ? n.top + n.height / 2 - r.top : n.left + n.width / 2 - r.left;
       });
     };
-    var howDraw = function () { howFill.style[howVertical ? "height" : "width"] = Math.max(0, howPos) + "px"; howFill.style[howVertical ? "width" : "height"] = ""; };
+    var howDraw = function () {
+      howFill.style[howVertical ? "height" : "width"] = Math.max(0, howPos).toFixed(1) + "px";
+      howFill.style[howVertical ? "width" : "height"] = "";
+    };
     var howLight = function (i) {
+      if (i === howActive) { return; }
       howActive = i;
       howSteps.forEach(function (s, k) { s.classList.toggle("is-on", k === i); s.classList.toggle("is-done", k < i); });
     };
-    var howStop = function () { if (howAnim) { cancelAnimationFrame(howAnim); howAnim = null; } clearTimeout(howTimer); };
+    var howStop = function () { if (howAnim) { cancelAnimationFrame(howAnim); howAnim = null; } clearTimeout(howTimer); howTimer = null; };
+
+    /* --- time mode --- */
     var howGlide = function (to, ms, done) {
       var from = howPos, target = howStops[to], start = null;
       howStop();
-      (function frame(now) {
+      howAnim = requestAnimationFrame(function frame(now) {
         if (start === null) { start = now; }
         var t = Math.min(1, (now - start) / ms);
         howPos = from + (target - from) * ease(t);
         howDraw();
         if (t < 1) { howAnim = requestAnimationFrame(frame); } else { howAnim = null; howLight(to); if (done) { done(); } }
-      })(performance.now());
+      });
     };
     var howNext = function () {
-      if (howHeld || !howVisible || document.hidden) { howTimer = setTimeout(howNext, 600); return; }
+      howTimer = null;
+      if (howMode !== "time") { return; }
+      if (howHeld || !howVisible || document.hidden) { howTimer = setTimeout(howNext, 500); return; }
       if (howActive >= howSteps.length - 1) {
         // After the last step: fade the line out, jump back to the start, fade in on step one.
         howFill.classList.add("is-hidden");
@@ -306,29 +317,80 @@
       }
       howGlide(howActive + 1, HOW_TRAVEL, function () { howTimer = setTimeout(howNext, HOW_DWELL); });
     };
-    howMeasure();
-    if (REDUCED) {
-      howPos = howStops[howStops.length - 1]; howDraw();
-      howSteps.forEach(function (s) { s.classList.add("is-done"); });
-    } else {
-      howPos = howStops[0]; howDraw(); howLight(0);
-      howTimer = setTimeout(howNext, HOW_DWELL);
-      howSteps.forEach(function (s, k) {
-        s.addEventListener("mouseenter", function () { howHeld = true; if (k !== howActive) { howGlide(k, HOW_HOVER_TRAVEL); } });
-        s.addEventListener("mouseleave", function () { howHeld = false; howStop(); howTimer = setTimeout(howNext, HOW_DWELL / 2); });
+    // Only a real mouse holds a step; a tap on a phone must not freeze the tour.
+    howSteps.forEach(function (s, k) {
+      s.addEventListener("pointerenter", function (e) {
+        if (howMode !== "time" || e.pointerType !== "mouse") { return; }
+        howHeld = true;
+        if (k !== howActive) { howGlide(k, HOW_HOVER_TRAVEL); }
       });
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (en) { howVisible = en[0].isIntersecting; }).observe(howTrack);
-      } else { howVisible = true; }
+      s.addEventListener("pointerleave", function (e) {
+        if (howMode !== "time" || e.pointerType !== "mouse") { return; }
+        howHeld = false; howStop(); howTimer = setTimeout(howNext, HOW_DWELL / 2);
+      });
+    });
+    if ("IntersectionObserver" in window) {
+      // Use the newest entry: after a fast scroll one batch can hold both "left" and "entered".
+      new IntersectionObserver(function (en) { howVisible = en[en.length - 1].isIntersecting; }).observe(howTrack);
     }
-    // Layout changes (resize, the switch to the vertical timeline): re-measure and snap to the current step.
-    var howRelayout = function () {
-      howMeasure();
-      howPos = REDUCED ? howStops[howStops.length - 1] : howStops[Math.max(0, howActive)];
-      howDraw();
+
+    /* --- scroll mode --- */
+    // The target is where the reading line crosses the rail; the drawn line eases towards it every frame,
+    // so fast flicks and small scrolls both look smooth.
+    // How far the reading line is past the start of the rail (negative while the section is still below it).
+    var howScrollRaw = function () { return window.innerHeight * HOW_READ_LINE - howRail.getBoundingClientRect().top; };
+    var howScrollTarget = function () { return Math.max(0, Math.min(howStops[howStops.length - 1], howScrollRaw())); };
+    // The lit step follows the scroll position straight away; only the line's movement is eased.
+    var howScrollLight = function () {
+      var raw = howScrollRaw(), i = -1;
+      howStops.forEach(function (stop, k) { if (raw >= stop) { i = k; } });
+      howLight(i);
     };
-    if ("ResizeObserver" in window) { new ResizeObserver(howRelayout).observe(howTrack); }
-    else { window.addEventListener("resize", howRelayout); }
+    var howFollow = function () {
+      if (howMode !== "scroll") { return; }
+      howScrollLight();
+      if (howAnim) { return; }
+      howAnim = requestAnimationFrame(function step() {
+        var target = howScrollTarget(), d = target - howPos;
+        howPos = Math.abs(d) < 0.5 ? target : howPos + d * 0.18;
+        howDraw();
+        howAnim = Math.abs(target - howPos) < 0.5 ? null : requestAnimationFrame(step);
+      });
+    };
+    window.addEventListener("scroll", howFollow, { passive: true });
+    window.addEventListener("resize", howFollow, { passive: true });
+
+    /* --- choose the mode for the current layout --- */
+    var howSetup = function () {
+      var before = howMode;
+      howMeasure();
+      if (REDUCED) {
+        howMode = "static";
+        howPos = howStops[howStops.length - 1]; howDraw();
+        howSteps.forEach(function (s) { s.classList.add("is-done"); s.classList.remove("is-on"); });
+        return;
+      }
+      howMode = howVertical ? "scroll" : "time";
+      if (howMode === before) {
+        // Same layout, new sizes (fonts loaded, width changed): keep the step, move the line to match.
+        if (howMode === "time" && !howAnim) { howPos = howStops[Math.max(0, howActive)]; howDraw(); }
+        if (howMode === "scroll") { howFollow(); }
+        return;
+      }
+      howStop();
+      howFill.classList.remove("is-hidden");
+      howHeld = false;
+      if (howMode === "time") {
+        howActive = -2; howLight(0);
+        howPos = howStops[0]; howDraw();
+        howTimer = setTimeout(howNext, HOW_DWELL);
+      } else {
+        howPos = howScrollTarget(); howDraw(); howScrollLight();
+      }
+    };
+    howSetup();
+    if ("ResizeObserver" in window) { new ResizeObserver(howSetup).observe(howTrack); }
+    else { window.addEventListener("resize", howSetup); }
   }
 
   /* ---------- skills: what I can build (cards) ---------- */
