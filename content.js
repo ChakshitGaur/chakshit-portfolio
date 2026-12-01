@@ -23,13 +23,16 @@ window.CONTENT = {
     rotating: ["Django back ends", "REST APIs", "automation tools", "ML with clear reasons", "AI coding agents", "tested Django apps"],
   },
 
-  // "How I work" list beside the About text: a short title and one line each. Keep it to things the Experience bullets already say.
+  // "How I work" steps under the About text, drawn as cards joined by a circuit: a short title and one line each.
+  // Keep it to things the Experience bullets already say. "icon": users, layers, refresh or book.
   howIWork: [
-    { title: "Understand what is needed", text: "I work closely with the people who will use it, whether clients, founders or HR teams." },
-    { title: "Build it end to end", text: "From data collection and storage to packaging, delivered as a complete, working system." },
-    { title: "Adapt as priorities change", text: "Small teams and remote clients move fast, so I keep communication clear and adjust quickly." },
-    { title: "Hand it over cleanly", text: "Documentation, training and support, and code others can build on and maintain." },
+    { title: "Understand what is needed", text: "I work closely with the people who will use it, whether clients, founders or HR teams.", icon: "users" },
+    { title: "Build it end to end", text: "From data collection and storage to packaging, delivered as a complete, working system.", icon: "layers" },
+    { title: "Adapt as priorities change", text: "Small teams and remote clients move fast, so I keep communication clear and adjust quickly.", icon: "refresh" },
+    { title: "Hand it over cleanly", text: "Documentation, training and support, and code others can build on and maintain.", icon: "book" },
   ],
+  // Small line shown to the right of the "How I work" label (leave empty to hide it).
+  howIWorkNote: "Four steps, from first conversation to handover",
 
   // Core stack: your headline skill groups, each with a tools line.
   // "match" words are compared with project tags: hovering a card highlights the projects that use it.

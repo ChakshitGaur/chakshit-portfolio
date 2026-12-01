@@ -46,7 +46,7 @@
   <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
   <link rel="icon" href="favicon-48.png?v=5" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>
@@ -134,8 +134,14 @@
           <div class="fade">
             <div class="prose" id="aboutText"></div>
           </div>
-          <div class="about-side fade" style="--d:0.1s">
+        </div>
+        <div class="how-block fade" style="--d:0.1s">
+          <div class="how-head">
             <h3 class="how-title">How I work</h3>
+            <p class="how-note" id="howNote"></p>
+          </div>
+          <div class="how-track" id="howTrack">
+            <span class="how-rail" aria-hidden="true"><span class="how-fill" id="howFill"></span></span>
             <ol class="how" id="howList"></ol>
           </div>
         </div>
@@ -198,8 +204,8 @@
     <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring-bg" cx="22" cy="22" r="19"/><circle class="ring" id="ring" cx="22" cy="22" r="19"/><path d="M22 28V16M16 21l6-6 6 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
-  <script src="content.js?v=31"></script>
-  <script src="script.js?v=25"></script>
+  <script src="content.js?v=32"></script>
+  <script src="script.js?v=26"></script>
   <script src="hero-gradient.js?v=3"></script>
   <script src="hero-api.js?v=3"></script>
   <script src="hero-dots.js?v=3"></script>

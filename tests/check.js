@@ -54,9 +54,12 @@ if (fs.existsSync(path.join(ROOT, C.resumeFile))) {
   check("resume file is a real PDF", head === "%PDF-", head);
 }
 
+var HOW_ICONS = ["users", "layers", "refresh", "book"];
 (C.howIWork || []).forEach(function (h, i) {
   check("howIWork step " + i + " has a title and a line", isStr(h.title) && isStr(h.text));
+  check("howIWork step " + i + " has a known icon", HOW_ICONS.indexOf(h.icon) > -1, h.icon);
 });
+check("script.js draws every howIWork icon", HOW_ICONS.every(function (k) { return read("script.js").indexOf(k + ": '<") > -1; }));
 
 // Stats must be parseable by the count-up (a number somewhere in the value).
 C.stats.forEach(function (s) {
