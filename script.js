@@ -231,14 +231,105 @@
   }
 
   /* ---------- about: how I work ---------- */
-  var howList = $("howList");
+  // Four step cards on one rail. A glowing point glides from step to step (pausing at each), lights the step up,
+  // then fades out after the last one and starts again. Hovering a card glides to it and holds there.
+  // Lucide icon shapes (ISC licence).
+  var HOW_ICONS = {
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+    refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+    book: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'
+  };
+  var howList = $("howList"), howFill = $("howFill"), howTrack = $("howTrack");
+  if (show(C.howIWorkNote)) { $("howNote").textContent = C.howIWorkNote; } else { $("howNote").hidden = true; }
+  var howSteps = [];
   (C.howIWork || []).filter(function (h) { return h && show(h.title) && show(h.text); }).forEach(function (h, i) {
-    howList.appendChild(el("li", null, [
-      el("span", { cls: "how-n", text: String(i + 1).padStart(2, "0"), attrs: { "aria-hidden": "true" } }),
-      el("h4", { text: h.title }),
-      el("p", { text: h.text }),
-    ]));
+    var ico = document.createElementNS(SVGNS, "svg");
+    ico.setAttribute("viewBox", "0 0 24 24");
+    ico.setAttribute("aria-hidden", "true");
+    ico.innerHTML = HOW_ICONS[h.icon] || HOW_ICONS.layers;
+    var li = el("li", { cls: "how-step" }, [
+      el("span", { cls: "how-node", attrs: { "aria-hidden": "true" } }),
+      el("div", { cls: "how-card" }, [
+        el("div", { cls: "how-top" }, [el("span", { cls: "how-ico" }, [ico]), el("span", { cls: "how-num", text: pad2(i + 1), attrs: { "aria-hidden": "true" } })]),
+        el("p", { cls: "how-kicker", text: "Step " + pad2(i + 1) }),
+        el("h4", { text: h.title }),
+        el("p", { text: h.text }),
+      ]),
+    ]);
+    howList.appendChild(li);
+    howSteps.push(li);
   });
+
+  if (howSteps.length) {
+    var HOW_DWELL = 2200, HOW_TRAVEL = 1100, HOW_HOVER_TRAVEL = 550;
+    var howRail = howFill.parentNode, howVertical = false, howStops = [];
+    var howPos = 0, howActive = -1, howAnim = null, howTimer = null, howHeld = false, howVisible = false;
+    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    // Where each node sits along the rail, in px from the rail's start.
+    var howMeasure = function () {
+      var r = howRail.getBoundingClientRect();
+      howVertical = r.height > r.width;
+      howStops = howSteps.map(function (s) {
+        var n = s.querySelector(".how-node").getBoundingClientRect();
+        return howVertical ? n.top + n.height / 2 - r.top : n.left + n.width / 2 - r.left;
+      });
+    };
+    var howDraw = function () { howFill.style[howVertical ? "height" : "width"] = Math.max(0, howPos) + "px"; howFill.style[howVertical ? "width" : "height"] = ""; };
+    var howLight = function (i) {
+      howActive = i;
+      howSteps.forEach(function (s, k) { s.classList.toggle("is-on", k === i); s.classList.toggle("is-done", k < i); });
+    };
+    var howStop = function () { if (howAnim) { cancelAnimationFrame(howAnim); howAnim = null; } clearTimeout(howTimer); };
+    var howGlide = function (to, ms, done) {
+      var from = howPos, target = howStops[to], start = null;
+      howStop();
+      (function frame(now) {
+        if (start === null) { start = now; }
+        var t = Math.min(1, (now - start) / ms);
+        howPos = from + (target - from) * ease(t);
+        howDraw();
+        if (t < 1) { howAnim = requestAnimationFrame(frame); } else { howAnim = null; howLight(to); if (done) { done(); } }
+      })(performance.now());
+    };
+    var howNext = function () {
+      if (howHeld || !howVisible || document.hidden) { howTimer = setTimeout(howNext, 600); return; }
+      if (howActive >= howSteps.length - 1) {
+        // After the last step: fade the line out, jump back to the start, fade in on step one.
+        howFill.classList.add("is-hidden");
+        howTimer = setTimeout(function () {
+          howPos = howStops[0]; howDraw(); howLight(0);
+          howFill.classList.remove("is-hidden");
+          howTimer = setTimeout(howNext, HOW_DWELL);
+        }, 550);
+        return;
+      }
+      howGlide(howActive + 1, HOW_TRAVEL, function () { howTimer = setTimeout(howNext, HOW_DWELL); });
+    };
+    howMeasure();
+    if (REDUCED) {
+      howPos = howStops[howStops.length - 1]; howDraw();
+      howSteps.forEach(function (s) { s.classList.add("is-done"); });
+    } else {
+      howPos = howStops[0]; howDraw(); howLight(0);
+      howTimer = setTimeout(howNext, HOW_DWELL);
+      howSteps.forEach(function (s, k) {
+        s.addEventListener("mouseenter", function () { howHeld = true; if (k !== howActive) { howGlide(k, HOW_HOVER_TRAVEL); } });
+        s.addEventListener("mouseleave", function () { howHeld = false; howStop(); howTimer = setTimeout(howNext, HOW_DWELL / 2); });
+      });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { howVisible = en[0].isIntersecting; }).observe(howTrack);
+      } else { howVisible = true; }
+    }
+    // Layout changes (resize, the switch to the vertical timeline): re-measure and snap to the current step.
+    var howRelayout = function () {
+      howMeasure();
+      howPos = REDUCED ? howStops[howStops.length - 1] : howStops[Math.max(0, howActive)];
+      howDraw();
+    };
+    if ("ResizeObserver" in window) { new ResizeObserver(howRelayout).observe(howTrack); }
+    else { window.addEventListener("resize", howRelayout); }
+  }
 
   /* ---------- skills: what I can build (cards) ---------- */
   var ICONS = {
