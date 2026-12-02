@@ -42,6 +42,7 @@ Hero (with a thin skills ticker) → About → Experience → Projects → a big
 ## Preview and tests
 - Preview: `python -m http.server 8765 --directory <this folder> --bind 127.0.0.1`, then open http://127.0.0.1:8765/index.html. Add `?preview` to see placeholders.
 - Before committing run `node --check script.js` and `node tests/check.js` (all checks must pass).
+- **CI.** `.github/workflows/checks.yml` runs the same syntax checks and `node tests/check.js` on Node 20 and 22 for every pull request and every push to `main` (the "Checks" badge in the README). A red cross means a check failed; fix it before merging, because merging publishes the site. It does not run `--online` (external links) and cannot judge how the page looks, so still look at changes in the browser.
 - In an automated browser pane, animations and scroll events may not fire. To inspect, inject a style that disables animations and add the `in` class to `.fade` elements. Always check 1280px wide, about 1000px and 375px (no horizontal overflow).
 
 ## Resume

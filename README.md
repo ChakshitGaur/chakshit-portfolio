@@ -1,5 +1,7 @@
 # Chakshit Gaur: portfolio
 
+[![Checks](https://github.com/ChakshitGaur/chakshit-portfolio/actions/workflows/checks.yml/badge.svg)](https://github.com/ChakshitGaur/chakshit-portfolio/actions/workflows/checks.yml)
+
 Plain HTML/CSS/JS. No build step, no installs.
 
 ## Open it
