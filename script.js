@@ -239,7 +239,7 @@
     refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
     book: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'
   };
-  var howList = $("howList"), howFill = $("howFill"), howTrack = $("howTrack");
+  var howList = $("howList"), howFill = $("howFill"), howDot = $("howDot"), howTrack = $("howTrack");
   if (show(C.howIWorkNote)) { $("howNote").textContent = C.howIWorkNote; } else { $("howNote").hidden = true; }
   var howSteps = [];
   (C.howIWork || []).filter(function (h) { return h && show(h.title) && show(h.text); }).forEach(function (h, i) {
@@ -266,21 +266,25 @@
     // - "scroll" (phones, cards stacked): the line follows the page as you scroll, so it always matches what you are reading.
     var HOW_DWELL = 2200, HOW_TRAVEL = 1100, HOW_HOVER_TRAVEL = 550;
     var HOW_READ_LINE = 0.62; // in scroll mode, a step lights up once its dot passes this point of the screen height
-    var howRail = howFill.parentNode, howVertical = false, howStops = [], howMode = null;
+    var howRail = howFill.parentNode, howVertical = false, howLen = 1, howStops = [], howMode = null;
     var howPos = 0, howActive = -2, howAnim = null, howTimer = null, howHeld = false, howVisible = true;
     var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
     // Where each node sits along the rail, in px from the rail's start.
     var howMeasure = function () {
       var r = howRail.getBoundingClientRect();
       howVertical = r.height > r.width;
+      howLen = (howVertical ? r.height : r.width) || 1;
       howStops = howSteps.map(function (s) {
         var n = s.querySelector(".how-node").getBoundingClientRect();
         return howVertical ? n.top + n.height / 2 - r.top : n.left + n.width / 2 - r.left;
       });
     };
+    // Draws with transforms only (scale for the line, translate for the glowing point): no layout work per frame.
     var howDraw = function () {
-      howFill.style[howVertical ? "height" : "width"] = Math.max(0, howPos).toFixed(1) + "px";
-      howFill.style[howVertical ? "width" : "height"] = "";
+      var pos = Math.max(0, Math.min(howLen, howPos));
+      var p = (pos / howLen).toFixed(4);
+      howFill.style.transform = howVertical ? "scaleY(" + p + ")" : "scaleX(" + p + ")";
+      howDot.style.transform = howVertical ? "translate3d(0," + pos.toFixed(1) + "px,0)" : "translate3d(" + pos.toFixed(1) + "px,0,0)";
     };
     var howLight = function (i) {
       if (i === howActive) { return; }
@@ -307,18 +311,28 @@
       if (howHeld || !howVisible || document.hidden) { howTimer = setTimeout(howNext, 500); return; }
       if (howActive >= howSteps.length - 1) {
         // After the last step: fade the line out, jump back to the start, fade in on step one.
-        howFill.classList.add("is-hidden");
+        howRail.classList.add("is-hidden");
         howTimer = setTimeout(function () {
           howPos = howStops[0]; howDraw(); howLight(0);
-          howFill.classList.remove("is-hidden");
+          howRail.classList.remove("is-hidden");
           howTimer = setTimeout(howNext, HOW_DWELL);
         }, 550);
         return;
       }
       howGlide(howActive + 1, HOW_TRAVEL, function () { howTimer = setTimeout(howNext, HOW_DWELL); });
     };
-    // Only a real mouse holds a step; a tap on a phone must not freeze the tour.
+    // A real mouse holds a step while hovering. A tap (touch or pen) picks a step and holds it for a few seconds,
+    // then the tour carries on; a tap must never freeze it for good.
+    var howLastPointer = "mouse", howReleaseTimer = null, HOW_TAP_HOLD = 6000;
     howSteps.forEach(function (s, k) {
+      s.addEventListener("pointerdown", function (e) { howLastPointer = e.pointerType; });
+      s.addEventListener("click", function () {
+        if (howMode !== "time" || howLastPointer === "mouse") { return; }
+        howHeld = true;
+        if (k !== howActive) { howGlide(k, HOW_HOVER_TRAVEL); }
+        clearTimeout(howReleaseTimer);
+        howReleaseTimer = setTimeout(function () { howHeld = false; howStop(); howTimer = setTimeout(howNext, HOW_DWELL / 2); }, HOW_TAP_HOLD);
+      });
       s.addEventListener("pointerenter", function (e) {
         if (howMode !== "time" || e.pointerType !== "mouse") { return; }
         howHeld = true;
@@ -378,7 +392,7 @@
         return;
       }
       howStop();
-      howFill.classList.remove("is-hidden");
+      howRail.classList.remove("is-hidden");
       howHeld = false;
       if (howMode === "time") {
         howActive = -2; howLight(0);

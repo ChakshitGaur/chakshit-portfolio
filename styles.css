@@ -519,13 +519,19 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
 
 /* The rail and its fill: the fill's length is set by script.js, the round head glows at its end */
 .how-rail { position: absolute; left: 0; right: 0; top: 7px; height: 2px; border-radius: 2px; background: var(--line); }
-.how-fill { position: absolute; left: 0; top: 0; height: 100%; width: 0; border-radius: 2px; transition: opacity 0.5s var(--ease);
+.how-fill, .how-dot { transition: opacity 0.5s var(--ease); will-change: transform; }
+/* Only transforms change while it animates (script.js sets them), so the browser never has to re-measure the layout. */
+.how-fill { position: absolute; inset: 0; border-radius: 2px; transform: scaleX(0); transform-origin: 0 50%;
   background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 20%, transparent), var(--accent)); }
-.how-fill::after { content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 0 18px var(--accent); }
-.how-fill.is-hidden { opacity: 0; }
+.how-dot { position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 0 14px var(--accent); }
+.how-rail.is-hidden .how-fill, .how-rail.is-hidden .how-dot { opacity: 0; }
 
-.how-step { position: relative; padding-top: 34px; }
+.how-step { position: relative; padding-top: 34px; isolation: isolate; }
+/* The soft shadow under the current card lives on its own layer and only fades in and out (cheap), instead of animating a blurred box-shadow on the card. */
+.how-step::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 34px; bottom: 0; border-radius: 22px; pointer-events: none;
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--accent) 14%, transparent); opacity: 0; transform: translateY(-4px); transition: opacity 0.6s var(--ease); }
+.how-step.is-on::after { opacity: 1; }
 .how-node { position: absolute; top: 0; left: 28px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg);
   border: 2px solid var(--line-strong); transition: border-color 0.5s var(--ease), background 0.5s var(--ease), box-shadow 0.5s var(--ease); }
 .how-node::after { content: ""; position: absolute; left: 50%; top: 14px; width: 1px; height: 22px; margin-left: -0.5px;
@@ -534,12 +540,16 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
 .how-step.is-on .how-node { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
 
 .how-card { position: relative; height: 100%; overflow: hidden; isolation: isolate; border-radius: 22px; border: 1px solid var(--line); background: var(--surface);
-  padding: 22px 22px 24px; transition: border-color 0.6s var(--ease), transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+  padding: 22px 22px 24px; transition: border-color 0.6s var(--ease), transform 0.6s var(--ease); }
 .how-card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.55; transition: opacity 0.6s var(--ease);
   background: radial-gradient(120% 80% at 0% 0%, var(--accent-soft), transparent 55%); }
-.how-step.is-on .how-card, .how-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-4px);
-  box-shadow: 0 18px 40px color-mix(in srgb, var(--accent) 14%, transparent); }
-.how-step.is-on .how-card::before, .how-card:hover::before { opacity: 1; }
+.how-step.is-on .how-card { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-4px); }
+.how-step.is-on .how-card::before { opacity: 1; }
+/* Hover only where there is a real pointer; on touch screens a tap would leave a card stuck in its hover look. */
+@media (hover: hover) and (pointer: fine) {
+  .how-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-4px); }
+  .how-card:hover::before, .how-step:hover::after { opacity: 1; }
+}
 .how-top { display: flex; align-items: flex-start; justify-content: space-between; }
 .how-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: var(--accent); background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent); transition: background 0.6s var(--ease), color 0.6s var(--ease); }
@@ -556,15 +566,16 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
 @container (max-width: 760px) {
   .how { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-left: 36px; }
   .how-rail { left: 7px; right: auto; top: 32px; bottom: 32px; width: 2px; height: auto; }
-  .how-fill { width: 100%; height: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 20%, transparent), var(--accent)); }
-  .how-fill::after { right: 50%; top: auto; bottom: -5px; margin: 0 -5px 0 0; }
+  .how-fill { transform: scaleY(0); transform-origin: 50% 0; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 20%, transparent), var(--accent)); }
+  .how-dot { left: 50%; top: 0; }
   .how-step { padding-top: 0; }
+  .how-step::after { top: 0; transform: none; }
   .how-node { left: -36px; top: 24px; }
   .how-node::after { display: none; }
-  .how-step.is-on .how-card, .how-card:hover { transform: none; }
+  .how-step.is-on .how-card { transform: none; }
   .how-num { font-size: 2.4rem; }
 }
-@media (prefers-reduced-motion: reduce) { .how-fill::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .how-dot { display: none; } }
 
 /* Touch screens: controls get at least a 44px target. Negative margins keep the layout as it was.
    Underlined links use a text underline instead of a bottom border, so padding can grow the target without moving the line. */
