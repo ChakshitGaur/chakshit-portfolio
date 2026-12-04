@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Chakshit Portfolio logo">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#374151"/></linearGradient></defs>
+  <rect width="256" height="256" rx="58" fill="url(#g)"/>
+  <path d="M118 84a46 46 0 1 0 0 88" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+  <path d="M206 94a46 46 0 1 0 0 78v-30h-30" fill="none" stroke="#fbbf24" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 206h136" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+</svg>
