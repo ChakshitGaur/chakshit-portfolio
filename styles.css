@@ -608,3 +608,8 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
 @media (max-width: 900px) {
   .bento .pcard.wide .pcard-art.has-shot { width: 100%; height: auto; padding: 44px 16px 16px; }
 }
+
+/* Project logo beside the title */
+.pcard-head { display: flex; align-items: center; gap: 16px; }
+.pcard-logo { flex: none; width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 4px 12px rgba(20, 19, 15, 0.15); }
+@media (max-width: 560px) { .pcard-logo { width: 46px; height: 46px; border-radius: 12px; } }

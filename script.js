@@ -550,8 +550,13 @@
     var card = el("article", { cls: "pcard", attrs: { "data-tags": [p.name, p.category].concat(p.stack || []).join("|").toLowerCase() } }, [
       artBox,
       el("div", { cls: "pcard-body" }, [
-        show(p.category) ? el("p", { cls: "pcard-cat" }, [span(p.category)]) : null,
-        el("h3", {}, [span(p.name)]),
+        el("div", { cls: "pcard-head" }, [
+          show(p.logo) ? el("img", { cls: "pcard-logo", attrs: { src: p.logo, alt: "", width: "56", height: "56", loading: "lazy", decoding: "async" } }) : null,
+          el("div", {}, [
+            show(p.category) ? el("p", { cls: "pcard-cat" }, [span(p.category)]) : null,
+            el("h3", {}, [span(p.name)]),
+          ]),
+        ]),
         dl,
         hlList,
         show(p.metric) ? el("p", { cls: "metric" }, [span(p.metric)]) : null,
