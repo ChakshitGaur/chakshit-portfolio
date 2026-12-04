@@ -137,7 +137,7 @@ window.CONTENT = {
   stats: [
     { value: "3+ yrs", label: "Professional experience" },
     { value: "3", label: "Projects built at Isourse" },
-    { value: "4", label: "Personal projects" },
+    { value: "5", label: "Personal projects" },
     { value: "5,000+", label: "Applicants managed by my ATS" },
   ],
 
@@ -259,6 +259,24 @@ window.CONTENT = {
       stack: ["Python", "XGBoost", "Scikit-learn", "SHAP", "Streamlit", "pytest"],
       metric: "PR-AUC 0.671; contacting 33% of customers reaches 73% of churners",
       github: "https://github.com/ChakshitGaur/customer-churn-prediction",
+    },
+    {
+      name: "Answer Trail",
+      category: "Web app · RAG · Django",
+      shot: "assets/projects/answertrail.jpg",
+      logo: "assets/projects/logos/answertrail.svg",
+      shotAlt: "Answer Trail chat answering a question about return policies, with numbered citations and the matching passages shown in an Evidence panel",
+      visual: "graph",
+      problem: "Asking questions about your own documents and getting answers you can check against the source.",
+      highlights: [
+        "Upload PDF, TXT or Markdown files; answers stream in with clickable citations that open the exact passage",
+        "Hybrid search (vector similarity plus BM25 keywords) feeding a language model, and \"not found\" instead of a guess when the documents do not cover the question",
+        "Django REST API with token auth, where each user can only search their own documents; PostgreSQL with pgvector in production",
+        "Retrieval eval harness that reports hit-rate and MRR",
+      ],
+      stack: ["Python", "Django", "Django REST Framework", "LangChain", "PostgreSQL", "pgvector", "pytest"],
+      metric: "426 automated tests; GitHub Actions CI runs SQLite, pgvector, Docker and browser jobs",
+      github: "https://github.com/ChakshitGaur/answertrail",
     },
   ],
 
