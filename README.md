@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" width="110" alt="Chakshit Portfolio logo"></p>
+
 # Chakshit Gaur: portfolio
 
 [![Checks](https://github.com/ChakshitGaur/chakshit-portfolio/actions/workflows/checks.yml/badge.svg)](https://github.com/ChakshitGaur/chakshit-portfolio/actions/workflows/checks.yml)
