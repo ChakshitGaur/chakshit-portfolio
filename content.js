@@ -113,7 +113,7 @@ window.CONTENT = {
   location: "New Delhi, India",
 
   // Shown in the footer as "Updated <month year>". Change it whenever you update the site.
-  updated: "October 2026",
+  updated: "December 2026",
 
   links: {
     email: "chakshitgaur25@gmail.com",
@@ -129,8 +129,8 @@ window.CONTENT = {
       "**an applicant tracking system for 5,000+ applicants, a client video processing system and an employee monitoring tool**, each one end to end, " +
       "from data collection and storage to packaging and documentation.",
     "Since then I've moved into **Python back ends**: Django and Django REST Framework APIs at a stealth startup, and now freelance work for remote clients. " +
-      "On my own I build projects like **a multi-user Expense Tracker with 46 automated tests and CI** and " +
-      "**a customer churn model with a Streamlit dashboard**. I enjoy **turning messy data and manual processes into reliable software**.",
+      "On my own I build projects like **a multi-user Expense Tracker with 46 automated tests and CI**, " +
+      "**a customer churn model with a Streamlit dashboard** and **Answer Trail, a document question-answering app that cites its sources**. I enjoy **turning messy data and manual processes into reliable software**.",
   ],
 
   // Only facts taken from the resume. Add more numbers here once you have real ones.
@@ -226,6 +226,7 @@ window.CONTENT = {
         "A separate scikit-learn model for each disease (logistic regression, SVM), loaded in the app",
       ],
       stack: ["Python", "Streamlit", "Scikit-learn", "Logistic Regression", "SVM"],
+      metric: "Heart disease about 79% accurate on held-out data; Parkinson's checked person by person (about 71%)",
       github: "https://github.com/ChakshitGaur/Multiple-Disease-Prediction-System",
     },
     {
@@ -241,6 +242,7 @@ window.CONTENT = {
         "Book-rating data prepared with NumPy, Pandas and Scikit-learn; HTML front end and a Procfile",
       ],
       stack: ["Python", "Flask", "NumPy", "Pandas", "Scikit-learn", "Cosine similarity"],
+      metric: "Similarity built from 706 books and 810 active readers; 9 automated tests on CI",
       github: "https://github.com/ChakshitGaur/BookPilot",
     },
     {
