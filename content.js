@@ -193,13 +193,14 @@ window.CONTENT = {
     },
   ],
 
-  // Each project: a screenshot ("shot", in assets/projects), a one-line problem, short highlights, tags and links.
+  // Each project: a screenshot ("shot", in assets/projects), a small "logo" (assets/projects/logos), a one-line problem, short highlights, tags and links.
   // "metric" is the highlighted result line. Add "demo": "https://..." only when there is a real live link.
   projects: [
     {
       name: "Expense Tracker",
       category: "Web app · Django",
       shot: "assets/projects/expense-tracker.jpg",
+      logo: "assets/projects/logos/expense-tracker.svg",
       shotAlt: "Expense Tracker dashboard with a spending-by-category chart and monthly budget bars",
       visual: "donut", // card artwork used when there is no screenshot: "scatter", "graph", "bars" or "donut"
       problem: "Keeping track of everyday spending and staying within a monthly budget.",
@@ -216,6 +217,7 @@ window.CONTENT = {
       name: "Multiple Disease Prediction System",
       category: "Machine Learning",
       shot: "assets/projects/disease-prediction.jpg",
+      logo: "assets/projects/logos/disease-prediction.svg",
       shotAlt: "Diabetes prediction form in the Streamlit app, showing the result The person is not diabetic",
       visual: "scatter",
       problem: "Early detection of Parkinson's disease, heart disease and diabetes from patient data.",
@@ -230,6 +232,7 @@ window.CONTENT = {
       name: "Book Recommendation System",
       category: "Recommender System",
       shot: "assets/projects/book-recommender.jpg",
+      logo: "assets/projects/logos/bookpilot.svg",
       shotAlt: "BookPilot home page showing popular books with their covers",
       visual: "graph",
       problem: "Suggesting books readers are likely to enjoy, based on their ratings and similar readers.",
@@ -244,6 +247,7 @@ window.CONTENT = {
       name: "Customer Churn Prediction",
       category: "Machine Learning · Dashboard",
       shot: "assets/projects/customer-churn-prediction.jpg",
+      logo: "assets/projects/logos/customer-churn-prediction.svg",
       shotAlt: "Churn risk dashboard showing test PR-AUC 0.671, risk tiers, targeting strategies and SHAP feature importance",
       visual: "bars",
       problem: "Finding which telecom customers are likely to leave, and which are worth a retention offer.",
