@@ -72,8 +72,11 @@
     navToggle.setAttribute("aria-expanded", String(open));
     navToggle.textContent = open ? "Close" : "Menu";
   });
-  navLinks.addEventListener("click", function (e) {
-    if (e.target.closest("a")) { navLinks.classList.remove("open"); navToggle.setAttribute("aria-expanded", "false"); navToggle.textContent = "Menu"; }
+  function closeNav() { navLinks.classList.remove("open"); navToggle.setAttribute("aria-expanded", "false"); navToggle.textContent = "Menu"; }
+  navLinks.addEventListener("click", function (e) { if (e.target.closest("a")) { closeNav(); } });
+  // Escape closes the open menu and puts focus back on its button.
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && navLinks.classList.contains("open")) { closeNav(); navToggle.focus(); }
   });
 
   /* ---------- hero ---------- */

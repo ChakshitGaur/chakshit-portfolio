@@ -139,6 +139,14 @@ check("hero-api.js and hero-dots.js load after content.js", heroHtml.indexOf('sr
   } catch (e) { check("API card renders valid JSON from content.js", false, e.message); }
 })();
 
+/* ---------- no-JavaScript fallback ---------- */
+var noscript = (html.match(/<noscript>([\s\S]*?)<\/noscript>/) || [, ""])[1];
+visible.forEach(function (p) { check("noscript lists project " + p.name, noscript.indexOf(p.name) > -1); });
+C.experience.filter(function (j) { return !isPh(j.title) && j.org && j.org !== "Professional development"; }).forEach(function (j) {
+  check("noscript lists role " + j.title, noscript.indexOf(j.title) > -1);
+});
+check("sitemap has a valid lastmod date", /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(read("sitemap.xml")));
+
 /* ---------- stacked project cards ---------- */
 var stackCss = read("styles.css");
 check("styles.css makes project slots sticky", /\.bento\.stack \.pslot \{[^}]*position: sticky/.test(stackCss));
