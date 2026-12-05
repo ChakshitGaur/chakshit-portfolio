@@ -36,6 +36,10 @@ Hero (with a thin skills ticker) → About → Experience → Projects → a big
 - **Section numbers.** The big outlined numbers behind headings are `.sec-head::before` (kept small and faint so they do not touch content).
 - **Placeholders.** `[[ ... ]]` text is hidden on the public page and shown dashed with `?preview`. There are none right now. Templates for new entries are in a comment at the bottom of `content.js`.
 
+## Keep in step when content changes
+- **No-JavaScript fallback.** The `<noscript>` block in `index.html` lists the roles, projects and skills as plain HTML for crawlers and parsers that do not run scripts. When you add, rename or remove a project or role in `content.js`, update it too (`node tests/check.js` fails if a project or role is missing from it).
+- **Sitemap.** Update `<lastmod>` in `sitemap.xml` to the date of the change when you publish.
+
 ## Cache-busting
 `index.html` loads `styles.css`, `content.js`, `script.js` and the hero files with `?v=N`. **Bump the number of any file you change**, otherwise visitors can keep seeing the old version for a while. The tests ignore the `?v=` suffix.
 
