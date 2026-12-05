@@ -118,8 +118,7 @@ window.CONTENT = {
     },
   ],
 
-  // Optional status shown in the hero. Leave it out to hide it.
-  status: "Available for freelance Python and Django projects · New Delhi (IST)",
+  // Optional status shown in the hero, e.g. status: "Open to work". Leave it out to hide it.
 
   location: "New Delhi, India",
 
