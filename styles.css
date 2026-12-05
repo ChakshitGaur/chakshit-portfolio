@@ -613,3 +613,11 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
 .pcard-head { display: flex; align-items: center; gap: 16px; }
 .pcard-logo { flex: none; width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 4px 12px rgba(20, 19, 15, 0.15); }
 @media (max-width: 560px) { .pcard-logo { width: 46px; height: 46px; border-radius: 12px; } }
+
+/* More projects: smaller cards after the stacked showcase */
+.more-projects { margin-top: 64px; }
+.more-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.more-grid .mini { padding: 22px 24px; display: flex; flex-direction: column; }
+.more-grid .mini .metric { margin-top: 12px; font-size: 0.85rem; }
+.more-grid .mini .plinks { margin-top: auto; padding-top: 16px; }
+.core-card .tags { margin-top: 16px; }
