@@ -44,6 +44,8 @@ window.CONTENT = {
   core: [
     {
       name: "Backends and APIs",
+      // Key skills shown on the card itself; the full list opens in the popup.
+      highlights: ["Python", "Django", "Django REST Framework", "REST APIs", "SQL"],
       icon: "code",
       tagline: "Web servers, APIs and databases",
       match: ["python", "django", "sql"],
@@ -56,6 +58,8 @@ window.CONTENT = {
     },
     {
       name: "Automation and scraping",
+      // Key skills shown on the card itself; the full list opens in the popup.
+      highlights: ["Selenium", "Web scraping", "BeautifulSoup", "ETL pipelines"],
       icon: "bolt",
       tagline: "Scripts, bots and data collection",
       match: ["selenium", "scraping"],
@@ -69,6 +73,8 @@ window.CONTENT = {
     },
     {
       name: "Data and ML models",
+      // Key skills shown on the card itself; the full list opens in the popup.
+      highlights: ["Pandas", "Scikit-learn", "XGBoost", "SHAP", "Streamlit"],
       icon: "chart",
       tagline: "Analysis, modelling and dashboards",
       match: ["machine learning", "svm", "logistic", "recommender", "computer vision", "ocr"],
@@ -84,6 +90,8 @@ window.CONTENT = {
     },
     {
       name: "Testing, CI/CD and Docker",
+      // Key skills shown on the card itself; the full list opens in the popup.
+      highlights: ["pytest", "GitHub Actions", "Docker", "Git"],
       icon: "merge",
       tagline: "Quality, pipelines and delivery",
       match: ["django"],
@@ -97,6 +105,8 @@ window.CONTENT = {
     },
     {
       name: "Faster delivery with AI agents",
+      // Key skills shown on the card itself; the full list opens in the popup.
+      highlights: ["Claude Code", "Codex", "Cursor", "MCP"],
       icon: "spark",
       tagline: "Coding with AI assistants",
       // Shown in the popup when the card is clicked.
@@ -108,7 +118,8 @@ window.CONTENT = {
     },
   ],
 
-  // Optional status shown in the hero, e.g. status: "Open to work". Leave it out to hide it.
+  // Optional status shown in the hero. Leave it out to hide it.
+  status: "Available for freelance Python and Django projects · New Delhi (IST)",
 
   location: "New Delhi, India",
 
@@ -194,8 +205,26 @@ window.CONTENT = {
   ],
 
   // Each project: a screenshot ("shot", in assets/projects), a small "logo" (assets/projects/logos), a one-line problem, short highlights, tags and links.
+  // Order matters: strongest first. "compact: true" shows a smaller card after the main ones.
   // "metric" is the highlighted result line. Add "demo": "https://..." only when there is a real live link.
   projects: [
+    {
+      name: "Answer Trail",
+      category: "Web app · RAG · Django",
+      shot: "assets/projects/answertrail.jpg",
+      logo: "assets/projects/logos/answertrail.svg",
+      shotAlt: "Answer Trail chat answering a question about return policies, with numbered citations and the matching passages shown in an Evidence panel",
+      visual: "graph",
+      problem: "Asking questions about your own documents and getting answers you can check.",
+      highlights: [
+        "Answers stream in with clickable citations that open the exact passage",
+        "Hybrid search (vectors plus BM25) and \"not found\" instead of a guess",
+        "REST API with per-user isolation; PostgreSQL with pgvector in production",
+      ],
+      stack: ["Python", "Django", "LangChain", "pgvector", "pytest"],
+      metric: "426 automated tests; CI runs SQLite, pgvector, Docker and browser jobs",
+      github: "https://github.com/ChakshitGaur/answertrail",
+    },
     {
       name: "Expense Tracker",
       category: "Web app · Django",
@@ -212,38 +241,6 @@ window.CONTENT = {
       stack: ["Python", "Django", "SQLite", "Chart.js"],
       metric: "46 automated tests running on GitHub Actions CI",
       github: "https://github.com/ChakshitGaur/expense-tracker",
-    },
-    {
-      name: "Multiple Disease Prediction System",
-      category: "Machine Learning",
-      shot: "assets/projects/disease-prediction.jpg",
-      logo: "assets/projects/logos/disease-prediction.svg",
-      shotAlt: "Diabetes prediction form in the Streamlit app, showing the result The person is not diabetic",
-      visual: "scatter",
-      problem: "Early detection of Parkinson's disease, heart disease and diabetes from patient data.",
-      highlights: [
-        "Streamlit app that predicts diabetes, heart disease and Parkinson's disease from medical inputs",
-        "A separate scikit-learn model for each disease (logistic regression, SVM), loaded in the app",
-      ],
-      stack: ["Python", "Streamlit", "Scikit-learn", "Logistic Regression", "SVM"],
-      metric: "Heart disease about 79% accurate on held-out data; Parkinson's checked person by person (about 71%)",
-      github: "https://github.com/ChakshitGaur/Multiple-Disease-Prediction-System",
-    },
-    {
-      name: "Book Recommendation System",
-      category: "Recommender System",
-      shot: "assets/projects/book-recommender.jpg",
-      logo: "assets/projects/logos/bookpilot.svg",
-      shotAlt: "BookPilot home page showing popular books with their covers",
-      visual: "graph",
-      problem: "Suggesting books readers are likely to enjoy, based on their ratings and similar readers.",
-      highlights: [
-        "Flask app that recommends similar books with collaborative filtering and cosine similarity",
-        "Book-rating data prepared with NumPy, Pandas and Scikit-learn; HTML front end and a Procfile",
-      ],
-      stack: ["Python", "Flask", "NumPy", "Pandas", "Scikit-learn", "Cosine similarity"],
-      metric: "Similarity built from 706 books and 810 active readers; 9 automated tests on CI",
-      github: "https://github.com/ChakshitGaur/BookPilot",
     },
     {
       name: "Customer Churn Prediction",
@@ -263,21 +260,38 @@ window.CONTENT = {
       github: "https://github.com/ChakshitGaur/customer-churn-prediction",
     },
     {
-      name: "Answer Trail",
-      category: "Web app · RAG · Django",
-      shot: "assets/projects/answertrail.jpg",
-      logo: "assets/projects/logos/answertrail.svg",
-      shotAlt: "Answer Trail chat answering a question about return policies, with numbered citations and the matching passages shown in an Evidence panel",
-      visual: "graph",
-      problem: "Asking questions about your own documents and getting answers you can check.",
+      name: "Multiple Disease Prediction System",
+      compact: true, // shown as a smaller card under the main projects
+      category: "Machine Learning",
+      shot: "assets/projects/disease-prediction.jpg",
+      logo: "assets/projects/logos/disease-prediction.svg",
+      shotAlt: "Diabetes prediction form in the Streamlit app, showing the result The person is not diabetic",
+      visual: "scatter",
+      problem: "Early detection of Parkinson's disease, heart disease and diabetes from patient data.",
       highlights: [
-        "Answers stream in with clickable citations that open the exact passage",
-        "Hybrid search (vectors plus BM25) and \"not found\" instead of a guess",
-        "REST API with per-user isolation; PostgreSQL with pgvector in production",
+        "Streamlit app that predicts diabetes, heart disease and Parkinson's disease from medical inputs",
+        "A separate scikit-learn model for each disease (logistic regression, SVM), loaded in the app",
       ],
-      stack: ["Python", "Django", "LangChain", "pgvector", "pytest"],
-      metric: "426 automated tests; CI runs SQLite, pgvector, Docker and browser jobs",
-      github: "https://github.com/ChakshitGaur/answertrail",
+      stack: ["Python", "Streamlit", "Scikit-learn", "Logistic Regression", "SVM"],
+      metric: "Heart disease about 79% accurate on held-out data; Parkinson's checked person by person (about 71%)",
+      github: "https://github.com/ChakshitGaur/Multiple-Disease-Prediction-System",
+    },
+    {
+      name: "Book Recommendation System",
+      compact: true, // shown as a smaller card under the main projects
+      category: "Recommender System",
+      shot: "assets/projects/book-recommender.jpg",
+      logo: "assets/projects/logos/bookpilot.svg",
+      shotAlt: "BookPilot home page showing popular books with their covers",
+      visual: "graph",
+      problem: "Suggesting books readers are likely to enjoy, based on their ratings and similar readers.",
+      highlights: [
+        "Flask app that recommends similar books with collaborative filtering and cosine similarity",
+        "Book-rating data prepared with NumPy, Pandas and Scikit-learn; HTML front end and a Procfile",
+      ],
+      stack: ["Python", "Flask", "NumPy", "Pandas", "Scikit-learn", "Cosine similarity"],
+      metric: "Similarity built from 706 books and 810 active readers; 9 automated tests on CI",
+      github: "https://github.com/ChakshitGaur/BookPilot",
     },
   ],
 
