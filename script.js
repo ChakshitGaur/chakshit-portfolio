@@ -203,18 +203,21 @@
   var counters = [];
   var statsEl = $("stats");
   (C.stats || []).forEach(function (s) {
+    // The real number always stays in the page text (search engines, link previews, print, screen readers).
+    // While counting, the animated number is drawn on top from data-live (see ".stat-live" in styles.css).
     var strong = el("strong", { text: s.value });
     var parsed = parseStat(s.value);
-    if (parsed && !REDUCED) { strong.setAttribute("aria-label", s.value); strong.textContent = fmtStat(parsed, 0); counters.push({ node: strong, p: parsed }); }
+    if (parsed && !REDUCED) { strong.classList.add("stat-live"); strong.setAttribute("data-live", fmtStat(parsed, 0)); counters.push({ node: strong, p: parsed }); }
     statsEl.appendChild(el("li", {}, [strong, el("span", { text: s.label })]));
   });
+  function setLive(c, text) { c.node.setAttribute("data-live", text); }
   function runCounter(c) {
     var t0 = null, dur = 1400;
     (function step(ts) {
       if (t0 === null) { t0 = ts; }
       var k = Math.min(1, (ts - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
-      c.node.textContent = fmtStat(c.p, c.p.num * eased);
-      if (k < 1) { requestAnimationFrame(step); } else { c.node.textContent = fmtStat(c.p, c.p.num); }
+      setLive(c, fmtStat(c.p, c.p.num * eased));
+      if (k < 1) { requestAnimationFrame(step); } else { setLive(c, fmtStat(c.p, c.p.num)); }
     })(performance.now());
   }
   if (counters.length) {
@@ -227,7 +230,7 @@
         });
       }, { threshold: 0.6 });
       counters.forEach(function (c) { cio.observe(c.node); });
-    } else { counters.forEach(function (c) { c.node.textContent = fmtStat(c.p, c.p.num); }); }
+    } else { counters.forEach(function (c) { c.node.classList.remove("stat-live"); }); }
   }
 
   /* ---------- about: how I work ---------- */
@@ -520,9 +523,7 @@
   }
 
   var bento = $("bento");
-  var allProjects = (C.projects || []).filter(function (p) { return show(p.name); });
-  var projectList = allProjects.filter(function (p) { return !p.compact; });
-  var compactList = allProjects.filter(function (p) { return p.compact; });
+  var projectList = (C.projects || []).filter(function (p) { return show(p.name); });
   projectList.forEach(function (p, i) {
     var highlights = (p.highlights || []).filter(show);
     var dl = el("dl");
@@ -572,28 +573,7 @@
     slot.style.setProperty("--i", i);
     bento.appendChild(slot);
   });
-  if (!allProjects.length) { $("projects").hidden = true; }
-
-  // Smaller cards for the projects that are not the main showcase.
-  var moreBox = $("moreProjects");
-  if (moreBox && compactList.length) {
-    var moreGrid = el("div", { cls: "mini-grid more-grid" });
-    compactList.forEach(function (p, k) {
-      var mlinks = el("div", { cls: "plinks" });
-      if (show(p.github)) { mlinks.appendChild(link(p.github, "GitHub ↗", "", true)); }
-      if (show(p.demo)) { mlinks.appendChild(link(p.demo, "Live demo ↗", "", true)); }
-      moreGrid.appendChild(fade(el("article", { cls: "mini", attrs: { "data-tags": [p.name, p.category].concat(p.stack || []).join("|").toLowerCase() } }, [
-        show(p.category) ? el("p", { cls: "pcard-cat" }, [span(p.category)]) : null,
-        el("h4", {}, [span(p.name)]),
-        show(p.problem) ? el("p", {}, [span(p.problem)]) : null,
-        show(p.metric) ? el("p", { cls: "metric" }, [span(p.metric)]) : null,
-        tagList(p.stack),
-        mlinks.childNodes.length ? mlinks : null,
-      ]), k * 0.06));
-    });
-    moreBox.appendChild(moreGrid);
-    moreBox.hidden = false;
-  }
+  if (!projectList.length) { $("projects").hidden = true; }
 
   /* ---------- projects: stacked cards ----------
      On big enough screens each card sticks under the nav (CSS) and the next one slides over it.
@@ -630,6 +610,9 @@
   }
   if (slots.length > 1) {
     bento.classList.add("stack");
+    // The cards' sticky offsets fan out by a step each. Keep the whole fan within 40px so a long list of projects
+    // never pushes the last cards down far enough to stop sticking on a shorter screen.
+    bento.style.setProperty("--step", Math.min(18, 40 / (slots.length - 1)).toFixed(1) + "px");
     window.addEventListener("scroll", function () { if (!stackTick) { stackTick = true; requestAnimationFrame(updateStack); } }, { passive: true });
     var fitTimer = 0;
     window.addEventListener("resize", function () {
@@ -862,27 +845,37 @@
   var bandTrack = $("bandTrack");
   var bandWords = allSkills.slice();
   if (bandWords.length) {
-    for (var br = 0; br < 4; br++) { bandWords.forEach(function (w, wi) { bandTrack.appendChild(el("span", { cls: wi % 2 ? "solid" : "", text: w })); }); }
+    // Two copies of the words, plus a few words from the start again so the track is always wider than the screen
+    // after it has slid by one whole copy. One copy is the loop length (--band-p), so the jump back is invisible.
+    var bandExtra = Math.min(bandWords.length, 8);
+    for (var br = 0; br < 2; br++) { bandWords.forEach(function (w, wi) { bandTrack.appendChild(el("span", { cls: wi % 2 ? "solid" : "", text: w })); }); }
+    bandWords.slice(0, bandExtra).forEach(function (w, wi) { bandTrack.appendChild(el("span", { cls: wi % 2 ? "solid" : "", text: w })); });
     // The band slides with the scroll position, plus a slow constant drift (CSS "translate") so every word passes by.
     if (REDUCED) { bandTrack.style.animation = "none"; }
     if (!REDUCED) {
-      var bandEl = document.querySelector(".band"), bandHalf = 0, bandTick = false;
+      var bandEl = document.querySelector(".band"), bandP = 0, bandTick = false;
       var measureBand = function () {
-        bandHalf = bandTrack.scrollWidth / 2;
-        bandTrack.style.animationDuration = Math.max(40, Math.round(bandHalf / 70)) + "s"; // about 70px per second
+        // Width of one copy of the words, gap included.
+        bandP = bandTrack.children[bandWords.length].offsetLeft - bandTrack.children[0].offsetLeft;
+        bandTrack.style.setProperty("--band-p", bandP + "px");
+        bandTrack.style.animationDuration = Math.max(40, Math.round(bandP / 70)) + "s"; // about 70px per second
         moveBand();
       };
       var moveBand = function () {
         bandTick = false;
-        if (!bandHalf) { return; }
+        if (!bandP) { return; }
         var off = (window.innerHeight - bandEl.getBoundingClientRect().top) * 0.5;
-        bandTrack.style.transform = "translate3d(" + (-(((off % bandHalf) + bandHalf) % bandHalf)).toFixed(1) + "px,0,0)";
+        bandTrack.style.transform = "translate3d(" + (-(((off % bandP) + bandP) % bandP)).toFixed(1) + "px,0,0)";
       };
       window.addEventListener("scroll", function () { if (!bandTick) { bandTick = true; requestAnimationFrame(moveBand); } }, { passive: true });
       window.addEventListener("resize", measureBand);
       window.addEventListener("load", measureBand);
       if (document.fonts && document.fonts.ready) { document.fonts.ready.then(measureBand); }
       measureBand();
+      // The drift only runs while the band is on screen.
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { bandTrack.style.animationPlayState = en[en.length - 1].isIntersecting ? "" : "paused"; }).observe(bandEl);
+      }
     }
   } else { bandTrack.parentNode.hidden = true; }
 

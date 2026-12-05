@@ -205,7 +205,7 @@ window.CONTENT = {
   ],
 
   // Each project: a screenshot ("shot", in assets/projects), a small "logo" (assets/projects/logos), a one-line problem, short highlights, tags and links.
-  // Order matters: strongest first. "compact: true" shows a smaller card after the main ones.
+  // Order matters: strongest first. Every project is a stacked card (owner's rule): never make a project static or smaller.
   // "metric" is the highlighted result line. Add "demo": "https://..." only when there is a real live link.
   projects: [
     {
@@ -261,7 +261,6 @@ window.CONTENT = {
     },
     {
       name: "Multiple Disease Prediction System",
-      compact: true, // shown as a smaller card under the main projects
       category: "Machine Learning",
       shot: "assets/projects/disease-prediction.jpg",
       logo: "assets/projects/logos/disease-prediction.svg",
@@ -278,7 +277,6 @@ window.CONTENT = {
     },
     {
       name: "Book Recommendation System",
-      compact: true, // shown as a smaller card under the main projects
       category: "Recommender System",
       shot: "assets/projects/book-recommender.jpg",
       logo: "assets/projects/logos/bookpilot.svg",

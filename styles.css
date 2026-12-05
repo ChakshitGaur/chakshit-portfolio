@@ -332,7 +332,7 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
   /* Scroll room between cards is the flex gap, not a margin: a sticky element's margin
      must fit inside its container, so a margin would push stuck cards off too early. */
   .bento.stack { gap: 26vh; }
-  .bento.stack .pslot { position: sticky; top: calc(104px + var(--i, 0) * 18px); }
+  .bento.stack .pslot { position: sticky; top: calc(104px + var(--i, 0) * var(--step, 18px)); }
   .bento.stack .pslot.no-stick { position: relative; top: auto; }
   .bento.stack .pslot > .pcard { min-height: var(--stack-h, 0); }
   .bento.stack .pcard { box-shadow: 0 -10px 40px rgba(20, 19, 15, 0.06); }
@@ -348,7 +348,7 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
 .band-track span.solid { color: var(--ink); -webkit-text-stroke: 0; }
 .band-track span::after { content: "\2726"; font-size: 0.45em; color: var(--accent); -webkit-text-stroke: 0; paint-order: normal; }
 .band:hover .band-track { animation-play-state: paused; }
-@keyframes band { to { translate: -50% 0; } }
+@keyframes band { to { translate: calc(var(--band-p, 50%) * -1) 0; } }
 
 /* Soft glow that follows the cursor in the hero */
 :root { --glow: rgba(47, 75, 255, 0.07); }
@@ -614,10 +614,12 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
 .pcard-logo { flex: none; width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 4px 12px rgba(20, 19, 15, 0.15); }
 @media (max-width: 560px) { .pcard-logo { width: 46px; height: 46px; border-radius: 12px; } }
 
-/* More projects: smaller cards after the stacked showcase */
-.more-projects { margin-top: 64px; }
-.more-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.more-grid .mini { padding: 22px 24px; display: flex; flex-direction: column; }
-.more-grid .mini .metric { margin-top: 12px; font-size: 0.85rem; }
-.more-grid .mini .plinks { margin-top: auto; padding-top: 16px; }
 .core-card .tags { margin-top: 16px; }
+
+/* Stats count-up: the real number stays in the text (transparent); the animated number is drawn on top. */
+.stats strong.stat-live { position: relative; color: transparent; }
+.stats strong.stat-live::after { content: attr(data-live); position: absolute; left: 0; top: 0; color: var(--ink); }
+@media print, (forced-colors: active) {
+  .stats strong.stat-live { color: inherit; }
+  .stats strong.stat-live::after { content: none; }
+}
