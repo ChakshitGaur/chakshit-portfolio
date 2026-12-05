@@ -520,9 +520,7 @@
   }
 
   var bento = $("bento");
-  var allProjects = (C.projects || []).filter(function (p) { return show(p.name); });
-  var projectList = allProjects.filter(function (p) { return !p.compact; });
-  var compactList = allProjects.filter(function (p) { return p.compact; });
+  var projectList = (C.projects || []).filter(function (p) { return show(p.name); });
   projectList.forEach(function (p, i) {
     var highlights = (p.highlights || []).filter(show);
     var dl = el("dl");
@@ -572,28 +570,7 @@
     slot.style.setProperty("--i", i);
     bento.appendChild(slot);
   });
-  if (!allProjects.length) { $("projects").hidden = true; }
-
-  // Smaller cards for the projects that are not the main showcase.
-  var moreBox = $("moreProjects");
-  if (moreBox && compactList.length) {
-    var moreGrid = el("div", { cls: "mini-grid more-grid" });
-    compactList.forEach(function (p, k) {
-      var mlinks = el("div", { cls: "plinks" });
-      if (show(p.github)) { mlinks.appendChild(link(p.github, "GitHub ↗", "", true)); }
-      if (show(p.demo)) { mlinks.appendChild(link(p.demo, "Live demo ↗", "", true)); }
-      moreGrid.appendChild(fade(el("article", { cls: "mini", attrs: { "data-tags": [p.name, p.category].concat(p.stack || []).join("|").toLowerCase() } }, [
-        show(p.category) ? el("p", { cls: "pcard-cat" }, [span(p.category)]) : null,
-        el("h4", {}, [span(p.name)]),
-        show(p.problem) ? el("p", {}, [span(p.problem)]) : null,
-        show(p.metric) ? el("p", { cls: "metric" }, [span(p.metric)]) : null,
-        tagList(p.stack),
-        mlinks.childNodes.length ? mlinks : null,
-      ]), k * 0.06));
-    });
-    moreBox.appendChild(moreGrid);
-    moreBox.hidden = false;
-  }
+  if (!projectList.length) { $("projects").hidden = true; }
 
   /* ---------- projects: stacked cards ----------
      On big enough screens each card sticks under the nav (CSS) and the next one slides over it.
