@@ -145,6 +145,11 @@ visible.forEach(function (p) { check("noscript lists project " + p.name, noscrip
 C.experience.filter(function (j) { return !isPh(j.title) && j.org && j.org !== "Professional development"; }).forEach(function (j) {
   check("noscript lists role " + j.title, noscript.indexOf(j.title) > -1);
 });
+var ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/), ld = null;
+try { ld = JSON.parse(ldMatch[1]); } catch (e) { ld = null; }
+check("structured data parses", !!ld);
+check("structured data email matches content.js", !!ld && ld.mainEntity.email === "mailto:" + C.links.email);
+check("structured data links match content.js", !!ld && ld.mainEntity.sameAs.indexOf(C.links.linkedin) > -1 && ld.mainEntity.sameAs.indexOf(C.links.github) > -1);
 check("sitemap has a valid lastmod date", /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(read("sitemap.xml")));
 
 /* ---------- stacked project cards ---------- */

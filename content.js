@@ -275,7 +275,7 @@ window.CONTENT = {
       github: "https://github.com/ChakshitGaur/Multiple-Disease-Prediction-System",
     },
     {
-      name: "Book Recommendation System",
+      name: "BookPilot: Book Recommendation System",
       category: "Recommender System",
       shot: "assets/projects/book-recommender.jpg",
       logo: "assets/projects/logos/bookpilot.svg",
