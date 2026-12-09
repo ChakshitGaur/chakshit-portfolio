@@ -143,12 +143,12 @@ window.CONTENT = {
       "**a customer churn model with a Streamlit dashboard** and **Answer Trail, a document question-answering app that cites its sources**. I enjoy **turning messy data and manual processes into reliable software**.",
   ],
 
-  // Only facts taken from the resume. Add more numbers here once you have real ones.
+  // Only facts taken from the resume or the project cards below. Add more numbers here once you have real ones.
   stats: [
     { value: "3+ yrs", label: "Professional experience" },
-    { value: "3", label: "Projects built at Isourse" },
-    { value: "5", label: "Personal projects" },
     { value: "5,000+", label: "Applicants managed by my ATS" },
+    { value: "426", label: "Automated tests in Answer Trail" },
+    { value: "2.9x", label: "Churn model lift, top risk decile" },
   ],
 
   experience: [
