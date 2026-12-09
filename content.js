@@ -209,6 +209,7 @@ window.CONTENT = {
   projects: [
     {
       name: "Answer Trail",
+      accent: "#7c5cf5",
       category: "Web app · RAG · Django",
       shot: "assets/projects/answertrail.jpg",
       logo: "assets/projects/logos/answertrail.svg",
@@ -226,6 +227,7 @@ window.CONTENT = {
     },
     {
       name: "Expense Tracker",
+      accent: "#10b981",
       category: "Web app · Django",
       shot: "assets/projects/expense-tracker.jpg",
       logo: "assets/projects/logos/expense-tracker.svg",
@@ -243,6 +245,7 @@ window.CONTENT = {
     },
     {
       name: "Customer Churn Prediction",
+      accent: "#f97316",
       category: "Machine Learning · Dashboard",
       shot: "assets/projects/customer-churn-prediction.jpg",
       logo: "assets/projects/logos/customer-churn-prediction.svg",
@@ -260,6 +263,7 @@ window.CONTENT = {
     },
     {
       name: "Multiple Disease Prediction System",
+      accent: "#f43f5e",
       category: "Machine Learning",
       shot: "assets/projects/disease-prediction.jpg",
       logo: "assets/projects/logos/disease-prediction.svg",
@@ -276,6 +280,7 @@ window.CONTENT = {
     },
     {
       name: "BookPilot: Book Recommendation System",
+      accent: "#0ea5e9",
       category: "Recommender System",
       shot: "assets/projects/book-recommender.jpg",
       logo: "assets/projects/logos/bookpilot.svg",
@@ -312,5 +317,7 @@ window.CONTENT = {
    Project:
      { name: "Name", category: "Category", visual: "scatter", problem: "One line: what problem does it solve?",
        approach: "How you built it, in 1-2 sentences", stack: ["tech"], metric: "optional, only if true",
-       github: "https://github.com/ChakshitGaur/repo", demo: "https://..." },
+       github: "https://github.com/ChakshitGaur/repo", demo: "https://...",
+       accent: "#7c5cf5" },
+     (accent is the optional card colour, #rrggbb: pick from the logo; leave it out and the card takes the next colour automatically)
    ========================================================================== */

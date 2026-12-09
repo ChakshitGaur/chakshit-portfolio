@@ -77,6 +77,7 @@ visible.forEach(function (p) {
   if (p.shot) { check(n + " screenshot file exists", fs.existsSync(path.join(ROOT, p.shot)), p.shot); }
   if (p.logo) { check(n + " logo file exists", fs.existsSync(path.join(ROOT, p.logo)), p.logo); }
   check(n + " has a stack", Array.isArray(p.stack) && p.stack.length > 0);
+  if (p.accent !== undefined) { check(n + " accent is a #rrggbb colour", /^#[0-9a-f]{6}$/i.test(p.accent), p.accent); }
   check(n + " github is a URL, a placeholder or left out", p.github == null || isPh(p.github) || isUrl(p.github), p.github);
   check(n + " demo is a URL, a placeholder or left out", p.demo == null || isPh(p.demo) || isUrl(p.demo), p.demo);
   if (p.visual) { check(n + " visual is known", VISUALS.indexOf(p.visual) > -1, p.visual); }

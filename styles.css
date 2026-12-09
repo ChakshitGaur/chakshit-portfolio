@@ -159,7 +159,7 @@ body.preview .nav { top: calc(14px + var(--banner-h, 0px)); }
 .pcard { grid-column: span 6; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.3s; }
 .pcard:nth-child(4n+1) { grid-column: span 7; } .pcard:nth-child(4n+2) { grid-column: span 5; }
 .pcard:nth-child(4n+3) { grid-column: span 5; } .pcard:nth-child(4n+4) { grid-column: span 7; }
-.pcard:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 24px 50px rgba(20, 19, 15, 0.08); }
+.pcard:hover { transform: translateY(-4px); border-color: var(--line-strong); border-color: color-mix(in srgb, var(--pa) 65%, var(--line-strong)); box-shadow: 0 24px 50px rgba(20, 19, 15, 0.08), var(--pa-glow-hover); }
 .pcard-art { position: relative; height: 210px; background: var(--bg-deep); border-bottom: 1px solid var(--line); color: var(--ink); }
 .pcard-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pcard-art .num { position: absolute; left: 20px; top: 14px; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
@@ -260,7 +260,7 @@ body.preview .nav { top: calc(14px + var(--banner-h, 0px)); }
 }
 :root[data-theme="dark"] .contact { border: 1px solid var(--line); }
 :root[data-theme="dark"] .core-card:hover, :root[data-theme="dark"] .core-card.on { box-shadow: 0 14px 34px rgba(142, 160, 255, 0.14); }
-:root[data-theme="dark"] .pcard:hover { box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4); }
+:root[data-theme="dark"] .pcard:hover { box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4), var(--pa-glow-hover); }
 :root[data-theme="dark"] .nav { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
 .pcard-art .acc { fill: var(--accent); }
 .pcard-art .accl { stroke: var(--accent); fill: none; }
@@ -336,8 +336,8 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
   .bento.stack .pslot { position: sticky; top: calc(104px + var(--i, 0) * var(--step, 18px)); }
   .bento.stack .pslot.no-stick { position: relative; top: auto; }
   .bento.stack .pslot > .pcard { min-height: var(--stack-h, 0); }
-  .bento.stack .pcard { box-shadow: 0 -10px 40px rgba(20, 19, 15, 0.06); }
-  :root[data-theme="dark"] .bento.stack .pcard { box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45); }
+  .bento.stack .pcard { box-shadow: 0 -10px 40px rgba(20, 19, 15, 0.06), var(--pa-glow); }
+  :root[data-theme="dark"] .bento.stack .pcard { box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45), var(--pa-glow); }
 }
 
 /* Big outlined marquee band */
@@ -624,3 +624,32 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
   .stats strong.stat-live { color: inherit; }
   .stats strong.stat-live::after { content: none; }
 }
+
+/* Project card accents. --pa is set per card by script.js (the project's "accent" in content.js, or the next colour in
+   its ACCENTS list). Everything below is tinted from that one variable, so a new project needs no extra CSS.
+   Colours are static (no animation); the glow only changes on hover. */
+.pcard {
+  --pa: var(--accent);
+  --pa-glow: 0 0 90px -34px var(--pa);
+  --pa-glow-hover: 0 0 110px -28px var(--pa);
+  position: relative;
+  box-shadow: var(--pa-glow);
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+  .pcard {
+    --pa-glow: 0 0 90px -34px color-mix(in srgb, var(--pa) 60%, transparent);
+    --pa-glow-hover: 0 0 110px -28px color-mix(in srgb, var(--pa) 75%, transparent);
+    border-color: color-mix(in srgb, var(--pa) 38%, var(--line));
+    background: radial-gradient(760px 340px at 100% 0%, color-mix(in srgb, var(--pa) 16%, transparent), transparent 70%), var(--surface);
+  }
+  .pcard-art { background: linear-gradient(180deg, color-mix(in srgb, var(--pa) 14%, var(--bg-deep)), var(--bg-deep)); }
+  .pcard-cat { color: color-mix(in srgb, var(--pa) 82%, var(--ink)); }
+  :root[data-theme="dark"] .pcard-cat { color: color-mix(in srgb, var(--pa) 62%, white); }
+  .pcard-logo { box-shadow: 0 8px 26px color-mix(in srgb, var(--pa) 55%, transparent); }
+  .pcard .metric { border-left-color: var(--pa); background: color-mix(in srgb, var(--pa) 13%, transparent); }
+  .pcard .tag { border-color: color-mix(in srgb, var(--pa) 30%, var(--line)); background: color-mix(in srgb, var(--pa) 7%, var(--bg)); }
+  .pcard .plinks a:hover { color: var(--pa); border-color: var(--pa); text-decoration-color: var(--pa); }
+  .pcard-hl li::before { background: var(--pa); height: 2px; }
+}
+/* A thin accent line along the top edge of every card */
+.pcard::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; z-index: 3; background: linear-gradient(90deg, var(--pa), transparent 80%); pointer-events: none; }

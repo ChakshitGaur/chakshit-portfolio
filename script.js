@@ -525,6 +525,13 @@
     return svg;
   }
 
+  // Each project card has its own accent colour (--pa in styles.css). A project can set "accent" (a #hex colour) in
+  // content.js; one without it takes the next colour from this list by position, so a new project is never plain.
+  var ACCENTS = ["#7c5cf5", "#10b981", "#f97316", "#f43f5e", "#0ea5e9", "#eab308", "#14b8a6", "#ec4899", "#6366f1", "#84cc16"];
+  function accentFor(p, i) {
+    return /^#[0-9a-f]{6}$/i.test(p.accent || "") ? p.accent : ACCENTS[i % ACCENTS.length];
+  }
+
   var bento = $("bento");
   var projectList = (C.projects || []).filter(function (p) { return show(p.name); });
   projectList.forEach(function (p, i) {
@@ -572,6 +579,7 @@
       ]),
     ]);
     card.classList.add("wide");
+    card.style.setProperty("--pa", accentFor(p, i));
     var slot = el("div", { cls: "pslot" }, [fade(card)]);
     slot.style.setProperty("--i", i);
     bento.appendChild(slot);
