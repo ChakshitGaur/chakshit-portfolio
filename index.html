@@ -47,12 +47,15 @@
       try { t = localStorage.getItem("theme"); } catch (e) {}
       if (t !== "dark" && t !== "light") { t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
       document.documentElement.setAttribute("data-theme", t);
+      /* Keep the browser bar colour (phones) in step with the theme from the first paint, as setTheme() does later. */
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) { m.setAttribute("content", t === "dark" ? "#11110f" : "#f4f2ec"); }
     })();
   </script>
   <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
   <link rel="icon" href="favicon-48.png?v=5" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
-  <link rel="stylesheet" href="styles.css?v=38">
+  <link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>
@@ -232,7 +235,7 @@
   </button>
 
   <script src="content.js?v=45"></script>
-  <script src="script.js?v=36"></script>
+  <script src="script.js?v=37"></script>
   <script src="hero-gradient.js?v=3"></script>
   <script src="hero-api.js?v=3"></script>
   <script src="hero-dots.js?v=3"></script>

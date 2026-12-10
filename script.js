@@ -74,6 +74,10 @@
   });
   function closeNav() { navLinks.classList.remove("open"); navToggle.setAttribute("aria-expanded", "false"); navToggle.textContent = "Menu"; }
   navLinks.addEventListener("click", function (e) { if (e.target.closest("a")) { closeNav(); } });
+  // A tap or click anywhere outside the header (the whole open menu panel) closes the menu too.
+  document.addEventListener("pointerdown", function (e) {
+    if (navLinks.classList.contains("open") && !e.target.closest("#nav")) { closeNav(); }
+  });
   // Escape closes the open menu and puts focus back on its button.
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && navLinks.classList.contains("open")) { closeNav(); navToggle.focus(); }
