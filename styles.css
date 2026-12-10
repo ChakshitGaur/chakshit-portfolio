@@ -668,9 +668,12 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
 :root { --sec-glow: rgba(47, 75, 255, 0.07); --sec-glow-2: rgba(47, 75, 255, 0.04); }
 :root[data-theme="dark"] { --sec-glow: rgba(142, 160, 255, 0.1); --sec-glow-2: rgba(142, 160, 255, 0.05); }
 
+/* Dot colour below the hero: the hero keeps --dot; on the light theme the page grid is fainter so it stays quiet behind text */
+:root { --dot-page: rgba(20, 19, 15, 0.09); }
+:root[data-theme="dark"] { --dot-page: var(--dot); }
 /* One continuous dot grid behind everything below the hero (same 28px pitch, size and colour as the hero), plus a soft glow behind each section */
 .below { position: relative; isolation: isolate; }
-.below::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle, var(--dot) 1px, transparent 1.6px) 0 0 / 28px 28px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 280px); mask-image: linear-gradient(180deg, transparent 0, #000 280px); }
+.below::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle, var(--dot-page) 1px, transparent 1.6px) 0 0 / 28px 28px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 280px); mask-image: linear-gradient(180deg, transparent 0, #000 280px); }
 .section { position: relative; isolation: isolate; }
 .section::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(var(--sec-gap) * 0.1); height: 900px; pointer-events: none;
   background: radial-gradient(560px 380px at var(--x1, 14%) 26%, var(--sec-glow), transparent 70%),
