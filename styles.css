@@ -7,7 +7,7 @@
   --surface: #ffffff;
   --ink: #14130f;
   --muted: #6a665c;
-  --faint: #99948a;
+  --faint: #706c62;
   --line: rgba(20, 19, 15, 0.12);
   --line-strong: rgba(20, 19, 15, 0.28);
   --accent: #2f4bff;
@@ -259,7 +259,7 @@ body.preview .nav { top: calc(14px + var(--banner-h, 0px)); }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #11110f; --bg-deep: #1b1b18; --surface: #1a1a17;
-  --ink: #f2f0e9; --muted: #a8a498; --faint: #77736a;
+  --ink: #f2f0e9; --muted: #a8a498; --faint: #8a867c;
   --line: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.28);
   --accent: #8ea0ff; --accent-soft: rgba(142, 160, 255, 0.14);
   --inv-bg: #f2f0e9; --inv-ink: #11110f;
