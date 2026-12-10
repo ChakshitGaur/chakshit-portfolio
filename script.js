@@ -413,64 +413,51 @@
     else { window.addEventListener("resize", howSetup); }
   }
 
-  /* ---------- skills: what I can build (cards) ---------- */
-  var ICONS = {
-    code: "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
-    bolt: "M13 3L4 14h7l-1 7 9-11h-7l1-7z",
-    chart: "M4 20V11M10 20V4M16 20v-6M2 20h20",
-    spark: "M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z",
-    merge: "M6 3v12M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 9v1a5 5 0 0 1-5 5H9"
-  };
-  function icon(name) {
-    var svg = document.createElementNS(SVGNS, "svg");
-    [["viewBox", "0 0 24 24"], ["fill", "none"], ["stroke", "currentColor"], ["stroke-width", "1.7"], ["stroke-linecap", "round"], ["stroke-linejoin", "round"], ["aria-hidden", "true"], ["class", "ico"]].forEach(function (a) { svg.setAttribute(a[0], a[1]); });
-    var path = document.createElementNS(SVGNS, "path");
-    path.setAttribute("d", ICONS[name] || ICONS.code);
-    svg.appendChild(path);
-    return svg;
-  }
+  /* ---------- skills: a board you can filter ---------- */
+  // One chip per skill (a skill listed under more than one area appears once). Picking an area dims the other chips
+  // and highlights the projects that use it (the "match" words in content.js, see "skills <-> projects link" below).
   var coreEl = $("core");
-  var coreCards = [];
-  (C.core || []).forEach(function (c, i) {
-    var card = el("button", { cls: "core-card", attrs: { type: "button", "aria-pressed": "false" } }, [
-      icon(c.icon),
-      el("strong", { text: c.name }),
-      show(c.tagline) ? el("p", { cls: "core-tools" }, [span(c.tagline)]) : null,
-      tagList(c.highlights),
-    ]);
-    card.setAttribute("data-match", (c.match || []).join("|").toLowerCase());
-    card.setAttribute("aria-haspopup", "dialog");
-    card.addEventListener("click", function () { openSkills(c); });
-    coreEl.appendChild(fade(card, i * 0.06));
-    coreCards.push(card);
-  });
-
-  // Popup that describes every skill behind a card.
-  var skillDlg = null, skillTitle = null, skillSub = null, skillList = null;
-  function openSkills(c) {
-    if (typeof HTMLDialogElement !== "function") { return; }
-    if (!skillDlg) {
-      skillDlg = el("dialog", { cls: "mail-dialog skill-dialog", attrs: { "aria-labelledby": "skillDlgTitle" } });
-      var x = el("button", { cls: "mail-dlg-x", text: "\u00d7", attrs: { type: "button", "aria-label": "Close" } });
-      x.addEventListener("click", function () { skillDlg.close(); });
-      skillTitle = el("h3", { attrs: { id: "skillDlgTitle" } });
-      skillSub = el("p", { cls: "mail-dlg-sub" });
-      skillList = el("ul", { cls: "skill-pills" });
-      skillDlg.appendChild(el("div", { cls: "mail-dlg-head" }, [skillTitle, x]));
-      skillDlg.appendChild(skillSub);
-      skillDlg.appendChild(skillList);
-      skillDlg.addEventListener("click", function (e) { if (e.target === skillDlg) { skillDlg.close(); } });
-      skillDlg.addEventListener("close", function () { clearHighlight(); });
-      document.body.appendChild(skillDlg);
-    }
-    skillTitle.textContent = c.name;
-    skillSub.textContent = c.tagline || "";
-    skillList.textContent = "";
-    (c.skills || []).forEach(function (sk) {
-      skillList.appendChild(el("li", { text: sk }));
+  var coreCards = []; // the area buttons (the "All" button is not in this list: it has nothing to match)
+  var activeSkill = null; // the selected area's button, if any
+  var skillGroups = C.core || [];
+  var skillMap = {}, skillOrder = [];
+  skillGroups.forEach(function (c, gi) {
+    (c.skills || []).filter(show).forEach(function (sk) {
+      var k = sk.toLowerCase();
+      if (!skillMap[k]) { skillMap[k] = { name: sk, groups: [] }; skillOrder.push(k); }
+      if (skillMap[k].groups.indexOf(gi) < 0) { skillMap[k].groups.push(gi); }
     });
-    skillDlg.showModal();
+  });
+  var skillTabs = el("div", { cls: "skill-tabs", attrs: { role: "group", "aria-label": "Filter skills by area" } });
+  var skillCap = el("p", { cls: "skill-cap", attrs: { "aria-live": "polite" } });
+  var skillChips = el("ul", { cls: "skill-chips" });
+  var chipEls = skillOrder.map(function (k) { var li = el("li", { text: skillMap[k].name }); skillChips.appendChild(li); return li; });
+  function skillTab(label, count) {
+    var b = el("button", { cls: "skill-tab", attrs: { type: "button", "aria-pressed": "false" } }, [el("i", { attrs: { "aria-hidden": "true" } }), el("span", { text: label }), el("em", { text: String(count) })]);
+    skillTabs.appendChild(b);
+    return b;
   }
+  var allTab = skillTab("All", skillOrder.length);
+  skillGroups.forEach(function (c, gi) {
+    var b = skillTab(c.name, (c.skills || []).filter(show).length);
+    b.setAttribute("data-match", (c.match || []).join("|").toLowerCase());
+    b.addEventListener("click", function () { pickSkills(gi); });
+    coreCards.push(b);
+  });
+  allTab.addEventListener("click", function () { pickSkills(-1); });
+  function pickSkills(gi, quiet) {
+    activeSkill = gi < 0 ? null : coreCards[gi];
+    [allTab].concat(coreCards).forEach(function (b) {
+      var on = b === (activeSkill || allTab);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    chipEls.forEach(function (li, i) { li.classList.toggle("off", gi > -1 && skillMap[skillOrder[i]].groups.indexOf(gi) < 0); });
+    skillCap.textContent = gi < 0 ? skillOrder.length + " skills across " + skillGroups.length + " areas." : (skillGroups[gi].tagline || skillGroups[gi].name) + ".";
+    if (!quiet) { settleLink(); }
+  }
+  pickSkills(-1, true);
+  if (skillOrder.length) { coreEl.appendChild(fade(el("div", { cls: "skill-board" }, [skillTabs, skillCap, skillChips]))); }
 
   /* ---------- projects (bento) ---------- */
   function rng(seed) {
@@ -658,8 +645,22 @@
         return el("article", { cls: "mini", attrs: { "data-tags": [p.name].concat(p.tags || []).join("|").toLowerCase() } }, [el("h4", {}, [span(p.name)]), el("p", { text: p.text }), tagList(p.tags)]);
       })));
     }
-    timeline.appendChild(fade(el("li", { cls: "tl-item", attrs: job.tags && job.tags.length ? { "data-tags": [job.title].concat(job.tags).join("|").toLowerCase() } : {} }, [el("div", { cls: "tl-when" }, [show(job.period) ? span(job.period) : null]), right])));
+    timeline.appendChild(fade(el("li", { cls: "tl-item", attrs: job.tags && job.tags.length ? { "data-tags": [job.title].concat(job.tags).join("|").toLowerCase() } : {} }, [el("div", { cls: "tl-when" }, [show(job.period) ? span(job.period) : null, /present/i.test(job.period || "") ? el("span", { cls: "tl-now", text: "now" }) : null]), right])));
   });
+  // A line down the left fills as you scroll and each role's node lights when the line reaches it
+  // (transform only: scaleY on the line, a class on the nodes). With reduced motion everything is shown lit.
+  var tlItems = Array.prototype.slice.call(timeline.children), tlTick = false;
+  function updateTimeline() {
+    tlTick = false;
+    if (REDUCED) { timeline.style.setProperty("--tp", "1"); tlItems.forEach(function (it) { it.classList.add("lit"); }); return; }
+    var line = window.innerHeight * 0.62, r = timeline.getBoundingClientRect();
+    timeline.style.setProperty("--tp", clamp((line - r.top) / Math.max(1, r.height), 0, 1).toFixed(4));
+    tlItems.forEach(function (it) { it.classList.toggle("lit", it.getBoundingClientRect().top + 40 < line); });
+  }
+  function onTimeline() { if (!tlTick) { tlTick = true; window.requestAnimationFrame(updateTimeline); } }
+  window.addEventListener("scroll", onTimeline, { passive: true });
+  window.addEventListener("resize", onTimeline);
+  updateTimeline();
 
   /* ---------- about ---------- */
   var aboutText = $("aboutText");
@@ -792,11 +793,12 @@
     document.body.classList.remove("linking");
     linkables.forEach(function (n) { n.classList.remove("hit"); });
   }
+  function settleLink() { if (activeSkill) { highlight(activeSkill); } else { clearHighlight(); } }
   coreCards.forEach(function (card) {
     card.addEventListener("mouseenter", function () { highlight(card); });
-    card.addEventListener("mouseleave", function () { if (!card.classList.contains("on")) { clearHighlight(); } });
+    card.addEventListener("mouseleave", settleLink);
     card.addEventListener("focus", function () { highlight(card); });
-    card.addEventListener("blur", function () { if (!card.classList.contains("on")) { clearHighlight(); } });
+    card.addEventListener("blur", settleLink);
   });
 
   /* ---------- theme toggle ---------- */

@@ -91,7 +91,11 @@ C.experience.filter(function (j) { return !isPh(j.title); }).forEach(function (j
   (j.projects || []).forEach(function (p) { check("job project '" + p.name + "' has text", isStr(p.text)); });
 });
 
-// Each core skill card should highlight at least one project when hovered (same rule as script.js).
+// Each skill area needs a name, a tagline (shown under the buttons) and a non-empty list of skills for the board.
+C.core.forEach(function (c) {
+  check("core skill '" + c.name + "' has a tagline and skills", isStr(c.tagline) && Array.isArray(c.skills) && c.skills.length > 0 && c.skills.every(isStr));
+});
+// Each core skill area should highlight at least one project when hovered or picked (same rule as script.js).
 var tagSets = [];
 visible.forEach(function (p) { tagSets.push([p.name, p.category].concat(p.stack || []).join("|").toLowerCase()); });
 C.experience.forEach(function (j) {

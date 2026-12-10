@@ -35,21 +35,17 @@ window.CONTENT = {
   howIWorkNote: "Four steps, from first conversation to handover",
 
   // Core stack: your headline skill groups, each with a tools line.
-  // "match" words are compared with project tags: hovering a card highlights the projects that use it.
   // Short list of headline skills: feeds the hero API card and the marquee band.
   stack: ["Python", "Django", "SQL", "Selenium & scraping", "Machine learning & CV"],
 
-  // Skills section: what I can build. Cards show only a generic tagline; clicking one opens a popup listing every skill in "skills". "match" words are compared with project tags:
-  // hovering a card highlights the projects that use it. "icon": code, bolt, chart, merge or spark.
+  // Skills section: a board that shows every skill in "skills", with one button per area (the area's "tagline" appears under the buttons
+  // when it is picked). "match" words are compared with project tags: hovering or picking an area highlights the projects that use it.
+  // A skill listed under more than one area appears once and lights up under each.
   core: [
     {
       name: "Backends and APIs",
-      // Key skills shown on the card itself; the full list opens in the popup.
-      highlights: ["Python", "Django", "Django REST Framework", "REST APIs", "SQL"],
-      icon: "code",
       tagline: "Web servers, APIs and databases",
       match: ["python", "django", "sql"],
-      // Shown in the popup when the card is clicked.
       skills: [
         "Python", "Django", "Django REST Framework", "REST APIs",
         "Flask", "SQL", "MySQL", "Oracle SQL", "SQLite", "Database design",
@@ -58,12 +54,8 @@ window.CONTENT = {
     },
     {
       name: "Automation and scraping",
-      // Key skills shown on the card itself; the full list opens in the popup.
-      highlights: ["Selenium", "Web scraping", "BeautifulSoup", "ETL pipelines"],
-      icon: "bolt",
       tagline: "Scripts, bots and data collection",
       match: ["selenium", "scraping"],
-      // Shown in the popup when the card is clicked.
       skills: [
         "Selenium", "Web scraping", "Python scripts", "BeautifulSoup",
         "Requests", "Data Extraction", "Data parsing", "JSON processing",
@@ -73,12 +65,8 @@ window.CONTENT = {
     },
     {
       name: "Data and ML models",
-      // Key skills shown on the card itself; the full list opens in the popup.
-      highlights: ["Pandas", "Scikit-learn", "XGBoost", "SHAP", "Streamlit"],
-      icon: "chart",
       tagline: "Analysis, modelling and dashboards",
       match: ["machine learning", "svm", "logistic", "recommender", "computer vision", "ocr"],
-      // Shown in the popup when the card is clicked.
       skills: [
         "NumPy", "Pandas", "Matplotlib", "Seaborn",
         "Power BI", "Scikit-learn", "XGBoost", "SHAP",
@@ -90,12 +78,8 @@ window.CONTENT = {
     },
     {
       name: "Testing, CI/CD and Docker",
-      // Key skills shown on the card itself; the full list opens in the popup.
-      highlights: ["pytest", "GitHub Actions", "Docker", "Git"],
-      icon: "merge",
       tagline: "Quality, pipelines and delivery",
       match: ["django"],
-      // Shown in the popup when the card is clicked.
       skills: [
         "GitHub Actions", "Continuous integration", "Continuous deployment", "pytest",
         "Automated tests", "Unit Testing", "Debugging", "Exception handling",
@@ -105,11 +89,7 @@ window.CONTENT = {
     },
     {
       name: "Faster delivery with AI agents",
-      // Key skills shown on the card itself; the full list opens in the popup.
-      highlights: ["Claude Code", "Codex", "Cursor", "MCP"],
-      icon: "spark",
       tagline: "Coding with AI assistants",
-      // Shown in the popup when the card is clicked.
       skills: [
         "Claude Code", "Codex", "Cursor", "Claude",
         "ChatGPT", "LLM APIs", "Prompt engineering", "MCP",
