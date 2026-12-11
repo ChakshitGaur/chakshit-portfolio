@@ -596,6 +596,33 @@
   });
   if (!projectList.length) { $("projects").hidden = true; }
 
+  /* ---------- projects: on phones show the first three, a button reveals the rest ----------
+     The hiding is CSS only and only at 560px and below (see "Phone: first three projects" in styles.css), so every card
+     stays in the page for search engines and the no-JavaScript text; wider screens always show them all. */
+  var PHONE_VISIBLE = 3;
+  if (projectList.length > PHONE_VISIBLE) {
+    var extraCount = projectList.length - PHONE_VISIBLE;
+    Array.prototype.slice.call(bento.querySelectorAll(".pslot")).forEach(function (s, i) {
+      if (i >= PHONE_VISIBLE) { s.classList.add("phone-extra"); }
+    });
+    bento.classList.add("has-more");
+    var moreBtn = el("button", { cls: "btn btn-line", attrs: { type: "button", "aria-expanded": "false", "aria-controls": "bento" } });
+    var moreOpen = false;
+    var moreLabel = function () {
+      moreBtn.textContent = moreOpen ? "Show fewer projects" : "Show " + extraCount + " more project" + (extraCount === 1 ? "" : "s");
+    };
+    moreLabel();
+    moreBtn.addEventListener("click", function () {
+      moreOpen = !moreOpen;
+      bento.classList.toggle("show-all", moreOpen);
+      moreBtn.setAttribute("aria-expanded", moreOpen ? "true" : "false");
+      moreLabel();
+      // Collapsing removes cards above the button, so bring the button back into view instead of leaving the reader far below it.
+      if (!moreOpen) { moreBtn.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" }); }
+    });
+    bento.parentNode.insertBefore(el("div", { cls: "pmore" }, [moreBtn]), bento.nextSibling);
+  }
+
   /* ---------- projects: stacked cards ----------
      On big enough screens each card sticks under the nav (CSS) and the next one slides over it.
      Here we work out how far each card is covered (--p, 0 to 1) so it can shrink, lean back and dim. */

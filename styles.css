@@ -702,3 +702,12 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
 .contact-req b { padding: 4px 9px; border-radius: 6px; background: var(--block-ink); color: var(--block-bg); font-weight: 700; letter-spacing: 0.04em; }
 .contact-req em { margin-left: 4px; padding: 4px 10px; border-radius: 999px; font-style: normal; color: rgba(244, 242, 236, 0.75); border: 1px solid rgba(244, 242, 236, 0.25); }
 .core-card .tags { margin-top: 16px; }
+
+/* ---------- Phone: first three projects ----------
+   script.js marks cards after the third as .phone-extra and adds a button (.pmore). Both only matter at 560px and below. */
+.pmore { display: none; }
+@media (max-width: 560px) {
+  .bento.has-more:not(.show-all) .pslot.phone-extra { display: none; }
+  .pmore { display: flex; margin-top: 18px; }
+  .pmore .btn { width: 100%; }
+}

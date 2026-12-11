@@ -122,6 +122,7 @@ var heroHtml = html;
 var scriptSrc = read("script.js");
 check("project repo links keep the origin referrer (for GitHub Traffic > Referring sites)", /link\(p\.github, "GitHub[^)]*true, true\)/.test(scriptSrc) && /keepReferrer[\s\S]{0,80}rel = "noopener";[\s\S]{0,60}referrerpolicy = "origin"/.test(scriptSrc));
 check("other external links still hide the referrer", /else \{ attrs\.rel = "noopener noreferrer"; \}/.test(scriptSrc) && /link\(C\.links\.github, "GitHub", "btn btn-outline-light", true\)/.test(scriptSrc));
+check("phones show the first three projects and a button reveals the rest (CSS only, 560px and below)", /var PHONE_VISIBLE = 3;/.test(scriptSrc) && /@media \(max-width: 560px\) \{\s*\.bento\.has-more:not\(\.show-all\) \.pslot\.phone-extra \{ display: none; \}/.test(read("styles.css")) && /\.pmore \{ display: none; \}/.test(read("styles.css")));
 var fontCss = read("styles.css");
 check("Inter Tight is a self-hosted variable font (needed for the bolding headline)", /font-family: "Inter Tight"[^}]*font-weight: 300 800[^}]*assets\/fonts\/inter-tight-latin\.woff2/.test(fontCss));
 check("JetBrains Mono is self-hosted", /font-family: "JetBrains Mono"[^}]*assets\/fonts\/jetbrains-mono-latin\.woff2/.test(fontCss));
