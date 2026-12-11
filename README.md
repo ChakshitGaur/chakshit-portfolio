@@ -8,7 +8,7 @@ Plain HTML/CSS/JS. No build step, no installs.
 
 ## Open it
 Double-click `index.html`, or run `python -m http.server 8000` in this folder and visit http://localhost:8000.
-(Inter Tight and JetBrains Mono load from Google Fonts; the page falls back to system fonts offline.)
+(Inter Tight and JetBrains Mono are self-hosted in `assets/fonts` under the SIL Open Font License, so the page makes no request to Google Fonts.)
 
 ## Edit it
 Everything you change lives in **`content.js`**.

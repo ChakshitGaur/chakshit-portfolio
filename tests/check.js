@@ -119,7 +119,18 @@ var heroHtml = html;
 ["apiCard", "apiTabs", "apiPath", "apiTime", "apiBody", "heroDots"].forEach(function (id) {
   check("index.html has #" + id + " for the hero", heroHtml.indexOf('id="' + id + '"') > -1);
 });
-check("Inter Tight loads as a variable font (needed for the bolding headline)", /Inter\+Tight:wght@\d+\.\.\d+/.test(heroHtml));
+var fontCss = read("styles.css");
+check("Inter Tight is a self-hosted variable font (needed for the bolding headline)", /font-family: "Inter Tight"[^}]*font-weight: 300 800[^}]*assets\/fonts\/inter-tight-latin\.woff2/.test(fontCss));
+check("JetBrains Mono is self-hosted", /font-family: "JetBrains Mono"[^}]*assets\/fonts\/jetbrains-mono-latin\.woff2/.test(fontCss));
+["inter-tight-latin.woff2", "jetbrains-mono-latin.woff2", "OFL-InterTight.txt", "OFL-JetBrainsMono.txt"].forEach(function (f) {
+  check("assets/fonts/" + f + " exists", fs.existsSync(path.join(ROOT, "assets", "fonts", f)));
+});
+["inter-tight-latin.woff2", "jetbrains-mono-latin.woff2"].forEach(function (f) {
+  check(f + " is a real woff2 file", fs.readFileSync(path.join(ROOT, "assets", "fonts", f)).slice(0, 4).toString() === "wOF2");
+});
+["index.html", "404.html", "styles.css"].forEach(function (f) {
+  check(f + " makes no request to Google Fonts", !/fonts\.(googleapis|gstatic)\.com/.test(read(f)));
+});
 check("hero-api.js and hero-dots.js load after content.js", heroHtml.indexOf('src="hero-api.js"') > heroHtml.indexOf('src="content.js"') && heroHtml.indexOf('src="hero-dots.js"') > heroHtml.indexOf('src="content.js"'));
 
 // The API card builds JSON from content.js: run it against the real content and parse what it renders.
