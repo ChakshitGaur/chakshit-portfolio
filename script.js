@@ -41,10 +41,16 @@
       return n;
     }));
   }
-  function link(href, label, cls, external) {
+  /* keepReferrer: let the destination see which site the click came from (the origin only, never the page or anything else).
+     Used for project repo links, so GitHub's Insights > Traffic > Referring sites lists this portfolio. Every other external link hides it. */
+  function link(href, label, cls, external, keepReferrer) {
     if (isPh(href)) { return el("span", { cls: "ph", text: label + " " + href }); }
     var attrs = { href: href };
-    if (external) { attrs.target = "_blank"; attrs.rel = "noopener noreferrer"; }
+    if (external) {
+      attrs.target = "_blank";
+      if (keepReferrer) { attrs.rel = "noopener"; attrs.referrerpolicy = "origin"; }
+      else { attrs.rel = "noopener noreferrer"; }
+    }
     return el("a", { cls: cls || "", text: label, attrs: attrs });
   }
   function fade(node, d) {
@@ -551,7 +557,7 @@
     }
     var hlList = highlights.length ? el("ul", { cls: "pcard-hl" }, highlights.map(function (h) { return el("li", {}, [span(h)]); })) : null;
     var links = el("div", { cls: "plinks" });
-    if (show(p.github)) { links.appendChild(link(p.github, "GitHub ↗", "", true)); }
+    if (show(p.github)) { links.appendChild(link(p.github, "GitHub ↗", "", true, true)); }
     if (show(p.demo)) { links.appendChild(link(p.demo, "Live demo ↗", "", true)); }
 
     var artBox = el("div", { cls: "pcard-art" }, [el("span", { cls: "num", text: pad2(i + 1) })]);
