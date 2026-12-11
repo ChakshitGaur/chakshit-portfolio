@@ -146,8 +146,8 @@ window.CONTENT = {
   // Only facts taken from the resume or the project cards below. Add more numbers here once you have real ones.
   stats: [
     { value: "3+ yrs", label: "Professional experience" },
-    { value: "5,000+", label: "Applicants managed by my ATS" },
-    { value: "426", label: "Automated tests in Answer Trail" },
+    { value: "5,000+", label: "Applicants processed by my ATS" },
+    { value: "535", label: "Automated tests in Answer Trail" },
     { value: "2.9x", label: "Churn model lift, top risk decile" },
   ],
 
@@ -222,7 +222,7 @@ window.CONTENT = {
         "REST API with per-user isolation; PostgreSQL with pgvector in production",
       ],
       stack: ["Python", "Django", "LangChain", "pgvector", "pytest"],
-      metric: "426 automated tests; CI runs SQLite, pgvector, Docker and browser jobs",
+      metric: "535 automated tests; CI runs SQLite, pgvector, Docker and browser jobs",
       github: "https://github.com/ChakshitGaur/answertrail",
     },
     {
@@ -255,10 +255,10 @@ window.CONTENT = {
       highlights: [
         "End-to-end pipeline on 7,043 telecom customers: 2.9x lift in the top risk decile, beating a logistic regression baseline",
         "SHAP explanations, calibrated risk tiers and a cost-based targeting plan",
-        "Streamlit dashboard for single and batch scoring, with 80+ pytest tests",
+        "Streamlit dashboard for single and batch scoring, with 355 pytest tests",
       ],
       stack: ["Python", "XGBoost", "Scikit-learn", "SHAP", "Streamlit", "pytest"],
-      metric: "PR-AUC 0.671; contacting 33% of customers reaches 73% of churners",
+      metric: "PR-AUC 0.671; contacting 32% of customers reaches 72% of churners",
       github: "https://github.com/ChakshitGaur/customer-churn-prediction",
     },
     {
@@ -273,6 +273,7 @@ window.CONTENT = {
       highlights: [
         "Streamlit app that predicts diabetes, heart disease and Parkinson's disease from medical inputs",
         "A separate scikit-learn model for each disease (logistic regression, SVM), loaded in the app",
+        "A learning demo, not medical advice",
       ],
       stack: ["Python", "Streamlit", "Scikit-learn", "Logistic Regression", "SVM"],
       metric: "Heart disease about 79% accurate on held-out data; Parkinson's checked person by person (about 71%)",

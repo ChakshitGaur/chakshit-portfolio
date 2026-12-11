@@ -468,7 +468,7 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
 .api-body { height: 300px; margin: 0; padding: 14px 18px 18px; overflow: auto; font-size: clamp(0.7rem, 1.4vw, 0.8rem); line-height: 1.7; white-space: pre-wrap; word-break: break-word; border-top: 1px solid rgba(255, 255, 255, 0.08); transition: opacity 0.15s; }
 .api-body:focus-visible { outline: 2px solid #8aa0ff; outline-offset: -2px; }
 .api-card.loading .api-body { opacity: 0.35; }
-.api-head { color: #6c7280; }
+.api-head { color: #8d93a3; }
 .api-k { color: #8aa0ff; } .api-s { color: #ffb36b; } .api-n { color: #e070dc; } .api-p { color: #a8a498; }
 .api-caret { display: inline-block; width: 7px; height: 1.05em; margin-left: 1px; vertical-align: text-bottom; background: #e8e6e0; animation: blink 1s steps(1) infinite; }
 
