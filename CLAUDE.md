@@ -20,6 +20,7 @@ Live site: https://chakshitgaur.github.io/chakshit-portfolio/ (GitHub Pages, ser
 | `styles.css` | Light and dark editorial theme |
 | `hero-api.js`, `hero-dots.js`, `hero-gradient.js` | Hero effects (API card, dot grid, WebGL gradient) |
 | `assets/ChakshitGaurResume.pdf` | The resume served by the Resume buttons |
+| `assets/fonts/` | Self-hosted Inter Tight and JetBrains Mono (latin subset, variable woff2) with their SIL OFL licence files. `@font-face` rules are at the top of `styles.css` and inline in `404.html`. Do not add Google Fonts links back; `node tests/check.js` fails if you do |
 | `tests/check.js` | Structural checks: `node tests/check.js` |
 
 ## Page order
