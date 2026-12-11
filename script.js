@@ -138,7 +138,8 @@
   var rotateLine = $("rotateLine");
   var liveEl = null, heroOnScreen = true;
   if (phrases.length) {
-    rotateLine.setAttribute("aria-label", (H.rotatingPrefix || "") + " " + phrases.join(", "));
+    // A paragraph may not carry aria-label, so the full list for screen readers is hidden text; the animated words are aria-hidden.
+    rotateLine.appendChild(el("span", { cls: "sr-only", text: (H.rotatingPrefix || "") + " " + phrases.join(", ") }));
     rotateLine.appendChild(el("span", { text: (H.rotatingPrefix || "") + " ", attrs: { "aria-hidden": "true" } }));
     liveEl = el("b", { cls: "rot-live", text: phrases[0], attrs: { "aria-hidden": "true" } });
     var longest = phrases.reduce(function (m, p) { return Math.max(m, p.length); }, 0);
@@ -564,7 +565,9 @@
     if (show(p.shot)) {
       // A real screenshot in a small browser frame; it replaces the generated artwork.
       artBox.classList.add("has-shot");
-      var shotImg = el("img", { attrs: { src: p.shot, alt: p.shotAlt || (p.name + " screenshot"), width: "1100", loading: "lazy", decoding: "async" } });
+      var shotSize = Array.isArray(p.shotSize) && p.shotSize.length === 2 ? p.shotSize : null;
+      var shotImg = el("img", { attrs: { src: p.shot, alt: p.shotAlt || (p.name + " screenshot"), width: String(shotSize ? shotSize[0] : 1100), loading: "lazy", decoding: "async" } });
+      if (shotSize) { shotImg.setAttribute("height", String(shotSize[1])); }
       var frame = el("div", { cls: "pshot" }, [el("div", { cls: "pshot-bar", attrs: { "aria-hidden": "true" } }, [el("i"), el("i"), el("i")]), shotImg]);
       artBox.insertBefore(frame, artBox.firstChild);
     } else {

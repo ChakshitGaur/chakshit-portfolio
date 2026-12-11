@@ -212,6 +212,7 @@ window.CONTENT = {
       accent: "#7c5cf5",
       category: "Web app · RAG · Django",
       shot: "assets/projects/answertrail.jpg",
+      shotSize: [1280, 800], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/answertrail.svg",
       shotAlt: "Answer Trail chat answering a question about return policies, with numbered citations and the matching passages shown in an Evidence panel",
       visual: "graph",
@@ -230,6 +231,7 @@ window.CONTENT = {
       accent: "#10b981",
       category: "Web app · Django",
       shot: "assets/projects/expense-tracker.jpg",
+      shotSize: [1100, 653], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/expense-tracker.svg",
       shotAlt: "Expense Tracker dashboard with a spending-by-category chart and monthly budget bars",
       visual: "donut", // card artwork used when there is no screenshot: "scatter", "graph", "bars" or "donut"
@@ -248,6 +250,7 @@ window.CONTENT = {
       accent: "#f97316",
       category: "Machine Learning · Dashboard",
       shot: "assets/projects/customer-churn-prediction.jpg",
+      shotSize: [1100, 602], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/customer-churn-prediction.svg",
       shotAlt: "Churn risk dashboard showing test PR-AUC 0.671, risk tiers, targeting strategies and SHAP feature importance",
       visual: "bars",
@@ -266,6 +269,7 @@ window.CONTENT = {
       accent: "#f43f5e",
       category: "Machine Learning",
       shot: "assets/projects/disease-prediction.jpg",
+      shotSize: [1100, 481], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/disease-prediction.svg",
       shotAlt: "Diabetes prediction form in the Streamlit app, showing the result The person is not diabetic",
       visual: "scatter",
@@ -284,6 +288,7 @@ window.CONTENT = {
       accent: "#0ea5e9",
       category: "Recommender System",
       shot: "assets/projects/book-recommender.jpg",
+      shotSize: [1100, 516], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/bookpilot.svg",
       shotAlt: "BookPilot home page showing popular books with their covers",
       visual: "graph",

@@ -75,6 +75,16 @@ visible.forEach(function (p) {
   ["category", "problem"].forEach(function (k) { check(n + " has " + k, isStr(p[k]) && !isPh(p[k])); });
   check(n + " has an approach or highlights", (isStr(p.approach) && !isPh(p.approach)) || (Array.isArray(p.highlights) && p.highlights.length > 0 && p.highlights.every(isStr)));
   if (p.shot) { check(n + " screenshot file exists", fs.existsSync(path.join(ROOT, p.shot)), p.shot); }
+  if (p.shot && fs.existsSync(path.join(ROOT, p.shot))) {
+    var jd = fs.readFileSync(path.join(ROOT, p.shot)), jw = 0, jh = 0, ji = 2;
+    while (ji < jd.length) { // read the real size from the JPEG header
+      if (jd[ji] !== 0xFF) { ji++; continue; }
+      var jm = jd[ji + 1];
+      if (jm === 0xC0 || jm === 0xC1 || jm === 0xC2) { jh = jd.readUInt16BE(ji + 5); jw = jd.readUInt16BE(ji + 7); break; }
+      ji += 2 + jd.readUInt16BE(ji + 2);
+    }
+    check(n + " shotSize matches the screenshot file (keeps the page from jumping)", Array.isArray(p.shotSize) && p.shotSize[0] === jw && p.shotSize[1] === jh, "file is " + jw + "x" + jh + ", shotSize is " + JSON.stringify(p.shotSize));
+  }
   if (p.logo) { check(n + " logo file exists", fs.existsSync(path.join(ROOT, p.logo)), p.logo); }
   check(n + " has a stack", Array.isArray(p.stack) && p.stack.length > 0);
   if (p.accent !== undefined) { check(n + " accent is a #rrggbb colour", /^#[0-9a-f]{6}$/i.test(p.accent), p.accent); }
