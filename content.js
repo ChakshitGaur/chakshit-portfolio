@@ -52,7 +52,7 @@ window.CONTENT = {
       // Shown in the popup when the card is clicked.
       skills: [
         "Python", "Django", "Django REST Framework", "REST APIs",
-        "Flask", "SQL", "MySQL", "Oracle SQL", "SQLite", "Database design",
+        "Flask", "FastAPI", "SQL", "MySQL", "Oracle SQL", "SQLite", "Database design",
         "Postman", "JWT authentication", "API Integration",
       ],
     },
