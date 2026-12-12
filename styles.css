@@ -711,3 +711,31 @@ mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--acc
   .pmore { display: flex; margin-top: 18px; }
   .pmore .btn { width: 100%; }
 }
+
+/* ---------- Print and "Save as PDF" ----------
+   Sections fade in only when they are scrolled to, so without this an immediate print comes out blank. Also uses the
+   light colours, lays the stacked project cards out one after another and hides screen-only parts. */
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff; --bg-deep: #f4f2ec; --surface: #ffffff;
+    --ink: #14130f; --muted: #55524a; --faint: #55524a;
+    --line: rgba(20, 19, 15, 0.18); --line-strong: rgba(20, 19, 15, 0.35);
+    --accent: #2f4bff; --accent-soft: rgba(47, 75, 255, 0.1);
+    --inv-bg: #14130f; --inv-ink: #ffffff; --block-bg: #ffffff; --block-ink: #14130f;
+  }
+  .fade, .fade.in { opacity: 1; transform: none; animation: none; }
+  .rise { animation: none; }
+  .nav, .skip, .progress, .cursor, .totop, .hero canvas, .dots, .api-card, .hero-actions, .rotate, .ticker, .band, .pmore { display: none !important; }
+  .bento.stack .pslot { position: relative; top: auto; break-inside: avoid; }
+  .bento.stack .pslot > .pcard { min-height: 0; box-shadow: none; }
+  .pslot::after { display: none; }
+  .bento.has-more:not(.show-all) .pslot.phone-extra { display: block; }
+  .contact { background: none; border: 1px solid var(--line); }
+  .contact::before { display: none; }
+  .contact-req, .contact-req em, .contact-mail { color: var(--ink); border-color: var(--line-strong); }
+  .contact-actions .btn { background: none; color: var(--ink); border-color: var(--line-strong); }
+  .sec-num.light { color: var(--accent); }
+  /* Headings slide up word by word when scrolled to; on paper they are simply there. */
+  .rw > span { transform: none; transition: none; }
+}

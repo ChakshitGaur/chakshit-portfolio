@@ -214,6 +214,11 @@ var css = read("styles.css");
 check("index.html has the hero gradient canvas", /<canvas[^>]+id="heroGl"/.test(html));
 check("hero-gradient.js loads after script.js", html.indexOf('src="hero-gradient.js"') > html.indexOf('src="script.js"'));
 
+check("printing shows the sections that fade in on scroll",
+  /@media print \{[\s\S]*?\.fade, \.fade\.in \{ opacity: 1;/.test(read("styles.css")));
+check("printing shows the headings that slide in on scroll",
+  /@media print \{[\s\S]*?\.rw > span \{ transform: none;/.test(read("styles.css")));
+
 /* ---------- optional: external links ---------- */
 function done() {
   console.log((failures ? "\n" : "") + passes + " passed, " + failures + " failed");

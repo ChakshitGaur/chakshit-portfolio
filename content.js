@@ -220,7 +220,7 @@ window.CONTENT = {
       highlights: [
         "Answers stream in with clickable citations that open the exact passage",
         "Hybrid search (vectors plus BM25) and \"not found\" instead of a guess",
-        "REST API with per-user isolation; PostgreSQL with pgvector in production",
+        "REST API with per-user isolation; PostgreSQL with pgvector for deployment, SQLite for local use",
       ],
       stack: ["Python", "Django", "LangChain", "pgvector", "pytest"],
       metric: "535 automated tests; CI runs SQLite, pgvector, Docker and browser jobs",
@@ -273,7 +273,7 @@ window.CONTENT = {
       logo: "assets/projects/logos/disease-prediction.svg",
       shotAlt: "Diabetes prediction form in the Streamlit app, showing the result The person is not diabetic",
       visual: "scatter",
-      problem: "Early detection of Parkinson's disease, heart disease and diabetes from patient data.",
+      problem: "Predicting diabetes, heart disease and Parkinson's disease from patient measurements.",
       highlights: [
         "Streamlit app that predicts diabetes, heart disease and Parkinson's disease from medical inputs",
         "A separate scikit-learn model for each disease (logistic regression, SVM), loaded in the app",
@@ -306,11 +306,11 @@ window.CONTENT = {
 
   skills: [
     { group: "Programming languages", items: ["Python", "SQL"] },
-    { group: "Web & backend", items: ["Django", "Django REST Framework", "REST APIs"] },
+    { group: "Web & backend", items: ["Django", "Django REST Framework", "REST APIs", "Flask", "FastAPI"] },
     { group: "Databases", items: ["MySQL", "Oracle SQL"] },
     { group: "Automation & data", items: ["Selenium", "Web Scraping", "Pandas", "NumPy", "Matplotlib", "Power BI"] },
-    { group: "ML & computer vision", items: ["Computer Vision", "OCR", "Scikit-learn", "TensorFlow", "PyTorch", "YOLO"] },
-    { group: "Tools & version control", items: ["Git", "GitHub", "GitHub Actions", "Docker", "VS Code", "PyCharm", "Jupyter Notebook"] },
+    { group: "ML & computer vision", items: ["Computer Vision", "OCR", "Scikit-learn", "XGBoost", "TensorFlow", "PyTorch", "YOLO"] },
+    { group: "Tools & version control", items: ["Git", "GitHub", "GitHub Actions", "pytest", "Docker", "VS Code", "PyCharm", "Jupyter Notebook"] },
   ],
 };
 
