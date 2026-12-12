@@ -1092,6 +1092,11 @@
     fades.forEach(function (n) { io.observe(n); });
   } else { fades.forEach(function (n) { n.classList.add("in"); }); }
 
+  // Screenshots load lazily, so fetch any that are still missing before the page is printed or saved as PDF.
+  window.addEventListener("beforeprint", function () {
+    Array.prototype.forEach.call(document.querySelectorAll("img[loading=lazy]"), function (img) { img.loading = "eager"; });
+  });
+
   if ("IntersectionObserver" in window) {
     var map = {};
     navLinks.querySelectorAll('a[href^="#"]').forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
