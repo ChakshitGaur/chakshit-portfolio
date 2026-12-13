@@ -568,7 +568,9 @@
       var shotSize = Array.isArray(p.shotSize) && p.shotSize.length === 2 ? p.shotSize : null;
       var shotImg = el("img", { attrs: { src: p.shot, alt: p.shotAlt || (p.name + " screenshot"), width: String(shotSize ? shotSize[0] : 1100), loading: "lazy", decoding: "async" } });
       if (shotSize) { shotImg.setAttribute("height", String(shotSize[1])); }
-      var frame = el("div", { cls: "pshot" }, [el("div", { cls: "pshot-bar", attrs: { "aria-hidden": "true" } }, [el("i"), el("i"), el("i")]), shotImg]);
+      // A wide screenshot turns into unreadable text on a phone, so a project may give a closer crop (shotPhone) for narrow screens.
+      var picture = p.shotPhone ? el("picture", {}, [el("source", { attrs: { media: "(max-width: 560px)", srcset: p.shotPhone } }), shotImg]) : shotImg;
+      var frame = el("div", { cls: "pshot" }, [el("div", { cls: "pshot-bar", attrs: { "aria-hidden": "true" } }, [el("i"), el("i"), el("i")]), picture]);
       artBox.insertBefore(frame, artBox.firstChild);
     } else {
       artBox.insertBefore(art(p.visual || ["scatter", "graph", "bars"][i % 3], i + 1), artBox.firstChild);

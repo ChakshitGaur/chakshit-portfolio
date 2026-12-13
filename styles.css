@@ -621,6 +621,7 @@ body.preview .nav { top: calc(14px + var(--banner-h, 0px)); }
 .pshot-bar { display: flex; gap: 6px; padding: 9px 12px; background: #1b1b18; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
 .pshot-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3a3d; }
 .pshot-bar i:nth-child(1) { background: #ff5f57; } .pshot-bar i:nth-child(2) { background: #febc2e; } .pshot-bar i:nth-child(3) { background: #28c840; }
+.pshot picture { display: block; }
 .pshot img { display: block; width: 100%; height: auto; }
 .pcard-problem { margin-top: 0; }
 .pcard-hl { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; }

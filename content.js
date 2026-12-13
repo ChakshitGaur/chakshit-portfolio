@@ -230,10 +230,11 @@ window.CONTENT = {
       name: "Expense Tracker",
       accent: "#10b981",
       category: "Web app · Django",
-      shot: "assets/projects/expense-tracker.jpg",
-      shotSize: [440, 275], // real pixel size of the file; lets the browser reserve the space before it loads
+      shot: "assets/projects/expense-tracker-wide.jpg",
+      shotPhone: "assets/projects/expense-tracker.jpg", // closer crop, shown at 560px and below
+      shotSize: [880, 550], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/expense-tracker.svg",
-      shotAlt: "Expense Tracker monthly budgets, with two of the three categories over budget",
+      shotAlt: "Expense Tracker dashboard with monthly totals, spending by category and budgets over their limits",
       visual: "donut", // card artwork used when there is no screenshot: "scatter", "graph", "bars" or "donut"
       problem: "Keeping track of everyday spending and staying within a monthly budget.",
       highlights: [
@@ -249,10 +250,11 @@ window.CONTENT = {
       name: "Customer Churn Prediction",
       accent: "#f97316",
       category: "Machine Learning · Dashboard",
-      shot: "assets/projects/customer-churn-prediction.jpg",
-      shotSize: [376, 235], // real pixel size of the file; lets the browser reserve the space before it loads
+      shot: "assets/projects/customer-churn-prediction-wide.jpg",
+      shotPhone: "assets/projects/customer-churn-prediction.jpg", // closer crop, shown at 560px and below
+      shotSize: [736, 460], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/customer-churn-prediction.svg",
-      shotAlt: "Churn targeting strategies table: from the same 349 contacts, the model saves 61.2 customers and random picking saves 27.7",
+      shotAlt: "Churn Risk Dashboard with model scores, risk tiers and targeting strategies",
       visual: "bars",
       problem: "Finding which telecom customers are likely to leave, and which are worth a retention offer.",
       highlights: [
