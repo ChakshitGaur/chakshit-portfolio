@@ -256,7 +256,7 @@ window.CONTENT = {
       visual: "bars",
       problem: "Finding which telecom customers are likely to leave, and which are worth a retention offer.",
       highlights: [
-        "End-to-end pipeline on 7,043 telecom customers: 2.9x lift in the top risk decile, beating a logistic regression baseline",
+        "End-to-end pipeline on 7,043 telecom customers: 2.9x lift in the top risk decile, slightly ahead of a logistic regression baseline",
         "SHAP explanations, calibrated risk tiers and a cost-based targeting plan",
         "Streamlit dashboard for single and batch scoring, with 355 pytest tests",
       ],
@@ -275,7 +275,7 @@ window.CONTENT = {
       visual: "scatter",
       problem: "Predicting diabetes, heart disease and Parkinson's disease from patient measurements.",
       highlights: [
-        "Streamlit app that predicts diabetes, heart disease and Parkinson's disease from medical inputs",
+        "Streamlit app with a page for each disease; inputs are range-checked before a prediction",
         "A separate scikit-learn model for each disease (logistic regression, SVM), loaded in the app",
         "A learning demo, not medical advice",
       ],
