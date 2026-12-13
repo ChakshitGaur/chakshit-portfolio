@@ -276,10 +276,10 @@ window.CONTENT = {
       problem: "Predicting diabetes, heart disease and Parkinson's disease from patient measurements.",
       highlights: [
         "Streamlit app with a page for each disease; inputs are range-checked before a prediction",
-        "A separate scikit-learn model for each disease (logistic regression, SVM), loaded in the app",
+        "A separate scikit-learn logistic regression model for each disease, loaded in the app",
         "A learning demo, not medical advice",
       ],
-      stack: ["Python", "Streamlit", "Scikit-learn", "Logistic Regression", "SVM"],
+      stack: ["Python", "Streamlit", "Scikit-learn", "Logistic Regression"],
       metric: "Heart disease about 79% accurate on held-out data; Parkinson's checked person by person (about 71%)",
       github: "https://github.com/ChakshitGaur/Multiple-Disease-Prediction-System",
     },
