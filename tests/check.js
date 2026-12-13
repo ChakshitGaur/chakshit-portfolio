@@ -92,6 +92,11 @@ visible.forEach(function (p) {
   check(n + " demo is a URL, a placeholder or left out", p.demo == null || isPh(p.demo) || isUrl(p.demo), p.demo);
   if (p.visual) { check(n + " visual is known", VISUALS.indexOf(p.visual) > -1, p.visual); }
 });
+// Cards share one height, so screenshots of different shapes leave a different gap under each one.
+var shapes = visible.filter(function (p) { return p.shot && Array.isArray(p.shotSize); })
+  .map(function (p) { return p.shotSize[0] / p.shotSize[1]; });
+check("project screenshots are all 16:10", shapes.every(function (r) { return Math.abs(r - 1.6) < 0.01; }),
+  shapes.map(function (r) { return r.toFixed(2); }).join(", "));
 var names = visible.map(function (p) { return p.name; });
 check("project names are unique", new Set(names).size === names.length);
 
