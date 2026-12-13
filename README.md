@@ -4,46 +4,76 @@
 
 [![Checks](https://github.com/ChakshitGaur/chakshit-portfolio/actions/workflows/checks.yml/badge.svg)](https://github.com/ChakshitGaur/chakshit-portfolio/actions/workflows/checks.yml)
 
-Plain HTML/CSS/JS. No build step, no installs.
+My personal portfolio, written in plain HTML, CSS and JavaScript with no frameworks, build step or installs.
 
-## Open it
-Double-click `index.html`, or run `python -m http.server 8000` in this folder and visit http://localhost:8000.
-(Inter Tight and JetBrains Mono are self-hosted in `assets/fonts` under the SIL Open Font License, so the page makes no request to Google Fonts.)
+**Live site:** https://chakshitgaur.github.io/chakshit-portfolio/
+
+## What it does
+
+- **Data-driven page.** All links and the main text of each section live in `content.js`; `script.js` builds the page from it.
+- **Live API card.** The top of the page shows a Django REST Framework-style `GET /api/chakshit/` response, with tabs for me, projects, skills and experience.
+- **Projects.** Cards stack as you scroll on larger screens. Phones show three first, with a button for the rest.
+- **Skills.** Each skill card opens a popup with its full list and highlights the projects that match.
+- **Contact.** "Send me an email" offers the default mail app, Gmail, Outlook, Yahoo Mail or copying the address. No form and no server.
+- **Light and dark themes.** Follows the system setting and remembers your choice.
+- **Accessibility.** Skip link, keyboard focus outlines, and animations switched off for people who prefer reduced motion. A plain-HTML version of the content shows without JavaScript.
+- **Printing.** Printing or saving as PDF shows the content in light colours.
+- **Self-hosted fonts.** No requests to Google Fonts.
+
+## Run it
+
+Open `index.html`, or serve the folder:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+## Tests
+
+```bash
+node tests/check.js            # content, links, assets and page structure
+node tests/check.js --online   # also checks that external links respond
+```
+
+GitHub Actions runs the syntax checks and `node tests/check.js` on Node 20 and 22 for every pull request and every push to `main`.
 
 ## Edit it
-Everything you change lives in **`content.js`**.
 
-- `[[ ... ]]` = placeholder. On the public page placeholders are **hidden**.
-- Open `index.html?preview` to see them with dashed orange outlines.
-- There are no placeholders at the moment, so the page shows only real content. Copy blocks from the TEMPLATES comment at the bottom of `content.js` to add more.
+Most changes only need `content.js`:
 
-| What | Where in `content.js` |
+| What | Key in `content.js` |
 |---|---|
-| Hero headline, accent words, scrambling words | `hero` |
-| "How I work" list in About (from the Experience bullets) | `howIWork` |
-| Five headline skills with a proof line each | `core` |
-| All skills, in groups | `skills` |
-| What you did since June 2024 | first item in `experience` |
-| LinkedIn / GitHub URLs, email | `links` |
-| Projects (card art is `visual`: scatter, graph or bars) | `projects` |
-| Count-up numbers | `stats` |
+| Headline and rotating words | `hero` |
+| About text and the "How I work" steps | `about`, `howIWork` |
+| Figures under the top section | `stats` |
+| Roles | `experience` |
+| Projects | `projects` |
+| Skill cards and grouped skill lists | `core`, `skills` |
+| Email, LinkedIn and GitHub | `links` |
 
-Only add numbers and claims that are true.
+Templates for new entries are in a comment at the bottom of `content.js`. Text written as `[[ ... ]]` is a placeholder: hidden on the public page, and shown with a dashed outline at `index.html?preview`.
 
-## Extras built in
-- **Hero:** a live API card beside the headline (a Django REST Framework-style `GET /api/chakshit/` response with tabs for projects, skills and experience, all built from `content.js`), headline letters that get bolder near the cursor, and a dot grid that bends toward the cursor and ripples on click. Also: a slow, interactive WebGL gradient behind the headline that leans toward the cursor (`hero-gradient.js`; colours are the `--g-a`, `--g-b`, `--g-c` and `--g-strength` tokens in `styles.css`). It pauses off-screen, shows one still frame for reduced motion, and the hero falls back to its plain look without WebGL. Also a calm, centred headline with rotating words, two buttons, count-up stats and a slow skills ticker.
-- **How I work in About:** four numbered steps beside the About text (edit `howIWork` in `content.js`).
-- **Email:** the address is a normal email link (opens the visitor's own mail app, with a subject filled in), and a "Copy email" button sits next to it for visitors with no mail app. No third-party service is involved.
-- **Light/dark theme:** follows the visitor's system setting; the moon/sun button switches and remembers it.
-- **Motion:** word-by-word headline reveals, a scroll-driven skills band, a sliding nav highlight, parallax on the outlined numbers, project artwork that draws itself in, stacked project cards that pin under the nav and slide over each other as you scroll (on screens at least 900×600; a plain list otherwise), spotlight glow and tilt on cards, magnetic buttons, a cursor follower, a back-to-top button with a progress ring, confetti on "Copy email", a hidden Konami-code easter egg, and an animated highlighter for phrases wrapped in `**double asterisks**` in the `about` text.
-- **Accessibility:** a "Skip to content" link, keyboard focus outlines, and everything animated switches off for visitors who prefer reduced motion. Cursor effects are desktop-only.
+Also worth knowing:
+
+- When you add or rename a role or project, update the no-JavaScript text in `index.html` as well. The tests check this.
+- When you change a CSS or JavaScript file, bump its `?v=` number in `index.html` so visitors don't get a cached copy.
+
 ## Files
-- `index.html`: page structure
-- `styles.css`: light editorial theme and layout
-- `content.js`: all your text and links
-- `script.js`: builds the page and runs the effects
-- `hero-gradient.js`: the hero's WebGL gradient
-- `hero-api.js`: the live API card in the hero (its JSON is built from `content.js`)
-- `hero-dots.js`: the interactive dot grid behind the hero
-- `assets/ChakshitGaurResume.pdf`: copy of your resume for the Resume buttons (replace this file when your resume changes)
-- `tests/check.js`: checks content, links and rendering; run `node tests/check.js`
+
+| File | What it is |
+|---|---|
+| `index.html`, `404.html` | Page structure and the not-found page |
+| `styles.css` | Light and dark themes, layout and print styles |
+| `content.js` | Links and the main text |
+| `script.js` | Builds the page and runs the effects |
+| `hero-api.js`, `hero-dots.js`, `hero-gradient.js` | The API card, dot grid and WebGL gradient at the top |
+| `assets/` | Resume PDF, project screenshots and logos, fonts |
+| `tests/check.js` | Structural checks |
+
+The site is published by GitHub Pages from the `main` branch.
+
+## Credits
+
+Inter Tight and JetBrains Mono are used under the SIL Open Font License; the licence files are in `assets/fonts`.
