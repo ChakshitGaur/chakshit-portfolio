@@ -212,9 +212,9 @@ window.CONTENT = {
       accent: "#7c5cf5",
       category: "Web app · RAG · Django",
       shot: "assets/projects/answertrail.jpg",
-      shotSize: [1280, 800], // real pixel size of the file; lets the browser reserve the space before it loads
+      shotSize: [960, 600], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/answertrail.svg",
-      shotAlt: "Answer Trail chat answering a question about return policies, with numbered citations and the matching passages shown in an Evidence panel",
+      shotAlt: "Answer Trail answering a question about returns, with numbered citations beside an Evidence panel of the matching passages",
       visual: "graph",
       problem: "Asking questions about your own documents and getting answers you can check.",
       highlights: [
@@ -231,9 +231,9 @@ window.CONTENT = {
       accent: "#10b981",
       category: "Web app · Django",
       shot: "assets/projects/expense-tracker.jpg",
-      shotSize: [1100, 653], // real pixel size of the file; lets the browser reserve the space before it loads
+      shotSize: [440, 261], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/expense-tracker.svg",
-      shotAlt: "Expense Tracker dashboard with a spending-by-category chart and monthly budget bars",
+      shotAlt: "Expense Tracker monthly budgets, with two of the three categories over budget",
       visual: "donut", // card artwork used when there is no screenshot: "scatter", "graph", "bars" or "donut"
       problem: "Keeping track of everyday spending and staying within a monthly budget.",
       highlights: [
@@ -250,9 +250,9 @@ window.CONTENT = {
       accent: "#f97316",
       category: "Machine Learning · Dashboard",
       shot: "assets/projects/customer-churn-prediction.jpg",
-      shotSize: [1100, 602], // real pixel size of the file; lets the browser reserve the space before it loads
+      shotSize: [376, 206], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/customer-churn-prediction.svg",
-      shotAlt: "Churn risk dashboard showing test PR-AUC 0.671, risk tiers, targeting strategies and SHAP feature importance",
+      shotAlt: "Churn targeting strategies table: from the same 349 contacts, the model saves 61.2 customers and random picking saves 27.7",
       visual: "bars",
       problem: "Finding which telecom customers are likely to leave, and which are worth a retention offer.",
       highlights: [
@@ -269,7 +269,7 @@ window.CONTENT = {
       accent: "#f43f5e",
       category: "Machine Learning",
       shot: "assets/projects/disease-prediction.jpg",
-      shotSize: [1100, 481], // real pixel size of the file; lets the browser reserve the space before it loads
+      shotSize: [640, 280], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/disease-prediction.svg",
       shotAlt: "Diabetes prediction form in the Streamlit app, showing the result The person is not diabetic",
       visual: "scatter",
