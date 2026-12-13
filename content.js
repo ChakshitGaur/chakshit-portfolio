@@ -231,7 +231,7 @@ window.CONTENT = {
       accent: "#10b981",
       category: "Web app · Django",
       shot: "assets/projects/expense-tracker.jpg",
-      shotSize: [440, 261], // real pixel size of the file; lets the browser reserve the space before it loads
+      shotSize: [440, 275], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/expense-tracker.svg",
       shotAlt: "Expense Tracker monthly budgets, with two of the three categories over budget",
       visual: "donut", // card artwork used when there is no screenshot: "scatter", "graph", "bars" or "donut"
@@ -250,7 +250,7 @@ window.CONTENT = {
       accent: "#f97316",
       category: "Machine Learning · Dashboard",
       shot: "assets/projects/customer-churn-prediction.jpg",
-      shotSize: [376, 206], // real pixel size of the file; lets the browser reserve the space before it loads
+      shotSize: [376, 235], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/customer-churn-prediction.svg",
       shotAlt: "Churn targeting strategies table: from the same 349 contacts, the model saves 61.2 customers and random picking saves 27.7",
       visual: "bars",
@@ -269,7 +269,7 @@ window.CONTENT = {
       accent: "#f43f5e",
       category: "Machine Learning",
       shot: "assets/projects/disease-prediction.jpg",
-      shotSize: [640, 280], // real pixel size of the file; lets the browser reserve the space before it loads
+      shotSize: [640, 400], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/disease-prediction.svg",
       shotAlt: "Diabetes prediction form in the Streamlit app, showing the result The person is not diabetic",
       visual: "scatter",
@@ -288,7 +288,7 @@ window.CONTENT = {
       accent: "#0ea5e9",
       category: "Recommender System",
       shot: "assets/projects/book-recommender.jpg",
-      shotSize: [1100, 516], // real pixel size of the file; lets the browser reserve the space before it loads
+      shotSize: [1000, 625], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/bookpilot.svg",
       shotAlt: "BookPilot recommendations for a reader of 1984 and The Hobbit: book covers, each with the reason it was picked",
       visual: "graph",
