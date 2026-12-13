@@ -146,9 +146,9 @@ window.CONTENT = {
   // Only facts taken from the resume or the project cards below. Add more numbers here once you have real ones.
   stats: [
     { value: "3+ yrs", label: "Professional experience" },
-    { value: "5,000+", label: "Applicants processed by my ATS" },
+    { value: "5,000+", label: "Applicants processed by my tracking system" },
     { value: "535", label: "Automated tests in Answer Trail" },
-    { value: "2.9x", label: "Churn model lift, top risk decile" },
+    { value: "2.9x", label: "More churners caught than random picking (top 10%)" },
   ],
 
   experience: [
