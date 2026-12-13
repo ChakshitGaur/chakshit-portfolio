@@ -212,9 +212,9 @@ window.CONTENT = {
       accent: "#7c5cf5",
       category: "Web app · RAG · Django",
       shot: "assets/projects/answertrail.jpg",
-      shotSize: [960, 600], // real pixel size of the file; lets the browser reserve the space before it loads
+      shotSize: [576, 360], // real pixel size of the file; lets the browser reserve the space before it loads
       logo: "assets/projects/logos/answertrail.svg",
-      shotAlt: "Answer Trail answering a question about returns, with numbered citations beside an Evidence panel of the matching passages",
+      shotAlt: "Answer Trail answering a question about returns, with numbered citations to the source passages",
       visual: "graph",
       problem: "Asking questions about your own documents and getting answers you can check.",
       highlights: [
