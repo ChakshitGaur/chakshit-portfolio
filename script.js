@@ -717,12 +717,12 @@
 
   /* ---------- about ---------- */
   var aboutText = $("aboutText");
-  // **phrase** in content.js becomes an animated highlighter mark.
+  // **phrase** in content.js becomes bold text. Keep it to a few phrases so they stand out.
   (C.about || []).forEach(function (t) {
     var p = el("p");
     t.split(/\*\*(.+?)\*\*/g).forEach(function (part, i) {
       if (!part) { return; }
-      p.appendChild(i % 2 ? el("mark", { text: part }) : document.createTextNode(part));
+      p.appendChild(i % 2 ? el("strong", { text: part }) : document.createTextNode(part));
     });
     aboutText.appendChild(p);
   });
