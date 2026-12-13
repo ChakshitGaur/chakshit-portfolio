@@ -110,6 +110,15 @@ body.preview .nav { top: calc(14px + var(--banner-h, 0px)); }
 .rotate .rot-size { visibility: hidden; display: inline-block; height: 0; overflow: hidden; }
 .rotate .caret { display: inline-block; width: 8px; height: 1.05em; margin-left: 3px; vertical-align: text-bottom; background: var(--accent); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+/* Phones: the changing phrase gets its own line, so the room reserved for the longest one leaves no gap */
+.w-phone { display: none; }
+@media (max-width: 560px) {
+  .rotate .rot-pre { display: block; }
+  .rotate .rot-live { min-width: 0 !important; }
+  /* Phones tap rather than click */
+  .w-wide { display: none; }
+  .w-phone { display: inline; }
+}
 .status { margin-top: 10px; font-family: var(--mono); font-size: 0.82rem; color: #11693d; }
 :root[data-theme="dark"] .status { color: #5fd39a; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }

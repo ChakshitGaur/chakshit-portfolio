@@ -140,7 +140,7 @@
   if (phrases.length) {
     // A paragraph may not carry aria-label, so the full list for screen readers is hidden text; the animated words are aria-hidden.
     rotateLine.appendChild(el("span", { cls: "sr-only", text: (H.rotatingPrefix || "") + " " + phrases.join(", ") }));
-    rotateLine.appendChild(el("span", { text: (H.rotatingPrefix || "") + " ", attrs: { "aria-hidden": "true" } }));
+    rotateLine.appendChild(el("span", { cls: "rot-pre", text: (H.rotatingPrefix || "") + " ", attrs: { "aria-hidden": "true" } }));
     liveEl = el("b", { cls: "rot-live", text: phrases[0], attrs: { "aria-hidden": "true" } });
     var longest = phrases.reduce(function (m, p) { return Math.max(m, p.length); }, 0);
     liveEl.style.display = "inline-block";
