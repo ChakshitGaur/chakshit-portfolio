@@ -310,9 +310,8 @@ body.preview .nav { top: calc(14px + var(--banner-h, 0px)); }
 .cursor.big { width: 58px; height: 58px; background: var(--accent-soft); }
 @media (hover: none) { .cursor { display: none; } }
 
-/* Text highlighter: key phrases get a marker stroke as they scroll into view */
-mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--accent-soft)) no-repeat 0 88% / 0% 62%; transition: background-size 0.9s var(--ease) 0.35s; padding: 0 2px; border-radius: 3px; }
-.in mark, mark.in { background-size: 100% 62%; }
+/* About: key phrases in bold. No tint or underline, so they do not look like links */
+#aboutText strong { font-weight: 700; color: var(--ink); }
 
 /* Word reveal: headings rise out of a mask */
 .rw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.14em 0.22em 0.06em; margin: 0 -0.14em -0.22em -0.06em; }

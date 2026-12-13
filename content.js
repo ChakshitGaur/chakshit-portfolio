@@ -135,12 +135,12 @@ window.CONTENT = {
 
   about: [
     "I'm a Python developer and Computer Science graduate (B.Tech) based in New Delhi, with experience in " +
-      "**automation, web scraping, computer vision and video processing**. My first role was AI/ML Engineer, where I built " +
-      "**an applicant tracking system for 5,000+ applicants, a client video processing system and an employee monitoring tool**, each one end to end, " +
+      "automation, web scraping, computer vision and video processing. My first role was AI/ML Engineer, where I built " +
+      "an **applicant tracking system for 5,000+ applicants**, a client video processing system and an employee monitoring tool, each one end to end, " +
       "from data collection and storage to packaging and documentation.",
     "Since then I've moved into **Python back ends**: Django and Django REST Framework APIs at a stealth startup, and now freelance work for remote clients. " +
-      "On my own I build projects like **a multi-user Expense Tracker with 46 automated tests and CI**, " +
-      "**a customer churn model with a Streamlit dashboard** and **Answer Trail, a document question-answering app that cites its sources**. I enjoy **turning messy data and manual processes into reliable software**.",
+      "On my own I build projects like a multi-user Expense Tracker with 46 automated tests and CI, " +
+      "a customer churn model with a Streamlit dashboard and Answer Trail, a document question-answering app that cites its sources. I enjoy **turning messy data and manual processes into reliable software**.",
   ],
 
   // Only facts taken from the resume or the project cards below. Add more numbers here once you have real ones.
