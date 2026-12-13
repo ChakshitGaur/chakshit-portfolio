@@ -68,6 +68,16 @@ C.stats.forEach(function (s) {
 
 // Every visible project needs the core fields, valid links and a known artwork.
 var VISUALS = ["scatter", "graph", "bars", "donut"];
+function jpegSize(rel) { // real [width, height] from the JPEG header
+  var d = fs.readFileSync(path.join(ROOT, rel)), i = 2;
+  while (i < d.length) {
+    if (d[i] !== 0xFF) { i++; continue; }
+    var m = d[i + 1];
+    if (m === 0xC0 || m === 0xC1 || m === 0xC2) { return [d.readUInt16BE(i + 7), d.readUInt16BE(i + 5)]; }
+    i += 2 + d.readUInt16BE(i + 2);
+  }
+  return [0, 0];
+}
 var visible = C.projects.filter(function (p) { return !isPh(p.name); });
 check("at least one project is visible", visible.length > 0);
 visible.forEach(function (p) {
@@ -76,14 +86,12 @@ visible.forEach(function (p) {
   check(n + " has an approach or highlights", (isStr(p.approach) && !isPh(p.approach)) || (Array.isArray(p.highlights) && p.highlights.length > 0 && p.highlights.every(isStr)));
   if (p.shot) { check(n + " screenshot file exists", fs.existsSync(path.join(ROOT, p.shot)), p.shot); }
   if (p.shot && fs.existsSync(path.join(ROOT, p.shot))) {
-    var jd = fs.readFileSync(path.join(ROOT, p.shot)), jw = 0, jh = 0, ji = 2;
-    while (ji < jd.length) { // read the real size from the JPEG header
-      if (jd[ji] !== 0xFF) { ji++; continue; }
-      var jm = jd[ji + 1];
-      if (jm === 0xC0 || jm === 0xC1 || jm === 0xC2) { jh = jd.readUInt16BE(ji + 5); jw = jd.readUInt16BE(ji + 7); break; }
-      ji += 2 + jd.readUInt16BE(ji + 2);
-    }
+    var js = jpegSize(p.shot), jw = js[0], jh = js[1];
     check(n + " shotSize matches the screenshot file (keeps the page from jumping)", Array.isArray(p.shotSize) && p.shotSize[0] === jw && p.shotSize[1] === jh, "file is " + jw + "x" + jh + ", shotSize is " + JSON.stringify(p.shotSize));
+  }
+  if (p.shotPhone) {
+    var has = fs.existsSync(path.join(ROOT, p.shotPhone)), ps = has ? jpegSize(p.shotPhone) : [0, 0];
+    check(n + " phone screenshot exists and is 16:10", has && Math.abs(ps[0] / ps[1] - 1.6) < 0.01, p.shotPhone + " " + ps.join("x"));
   }
   if (p.logo) { check(n + " logo file exists", fs.existsSync(path.join(ROOT, p.logo)), p.logo); }
   check(n + " has a stack", Array.isArray(p.stack) && p.stack.length > 0);
